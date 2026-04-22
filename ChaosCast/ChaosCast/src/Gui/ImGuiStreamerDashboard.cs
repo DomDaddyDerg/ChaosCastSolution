@@ -1,3 +1,4 @@
+#if VSIMGUI
 using System;
 using System.Linq;
 using System.Numerics;
@@ -313,3 +314,4 @@ namespace ChaosCast.Gui
         public void Hide() => windowOpen = false;
     }
 }
+#endif

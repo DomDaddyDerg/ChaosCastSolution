@@ -756,6 +756,18 @@ namespace ChaosCast
         public bool EnableTwitchRedeems { get; set; } = true;
     }
 
+    public class CustomSoundEntry
+    {
+        [JsonProperty("AssetPath")]
+        public string AssetPath { get; set; } = "";
+
+        [JsonProperty("Range")]
+        public float Range { get; set; } = 16f;
+
+        [JsonProperty("Volume")]
+        public float Volume { get; set; } = 1.0f;
+    }
+
     public class ImGuiDashboardConfig
     {
         /// <summary>

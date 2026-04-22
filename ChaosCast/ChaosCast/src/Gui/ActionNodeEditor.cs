@@ -1,3 +1,4 @@
+#if VSIMGUI
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -1026,4 +1027,5 @@ namespace ChaosCast.Gui
         }
     }
 }
+#endif
 

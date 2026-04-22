@@ -29,7 +29,7 @@ namespace ChaosCast.Helpers
         private static readonly Dictionary<string, string> _userSoundPaths = new(StringComparer.OrdinalIgnoreCase); // Maps alias → file path
         private static bool _isInitialized = false;
 
-        public static void LoadCustomSounds(Dictionary<string, TwitchVsIntegrationProject.CustomSoundEntry> customAliases, ICoreServerAPI sapi)
+        public static void LoadCustomSounds(Dictionary<string, CustomSoundEntry> customAliases, ICoreServerAPI sapi)
         {
             if (!_isInitialized)
             {
