@@ -198,12 +198,12 @@ namespace ChaosCast.Helpers
                     var spawnPos = position.AddCopy(offsetX, offsetY, offsetZ);
                     
                     var entityItem = sapi.World.SpawnItemEntity(new ItemStack(item, 1), spawnPos);
-                    
+
                     if (entityItem != null)
                     {
-                        entityItem.ServerPos.Motion.X = (random.NextDouble() - 0.5) * 0.2;
-                        entityItem.ServerPos.Motion.Y = random.NextDouble() * 0.1 + 0.1;
-                        entityItem.ServerPos.Motion.Z = (random.NextDouble() - 0.5) * 0.2;
+                        entityItem.Pos.Motion.X = (random.NextDouble() - 0.5) * 0.2;
+                        entityItem.Pos.Motion.Y = random.NextDouble() * 0.1 + 0.1;
+                        entityItem.Pos.Motion.Z = (random.NextDouble() - 0.5) * 0.2;
                     }
                 }
 
@@ -468,9 +468,9 @@ namespace ChaosCast.Helpers
                         var entityItem = sapi.World.SpawnItemEntity(new ItemStack(block, 1), spawnPos);
                         if (entityItem != null)
                         {
-                            entityItem.ServerPos.Motion.X = (random.NextDouble() - 0.5) * 0.2;
-                            entityItem.ServerPos.Motion.Y = random.NextDouble() * 0.1 + 0.1;
-                            entityItem.ServerPos.Motion.Z = (random.NextDouble() - 0.5) * 0.2;
+                            entityItem.Pos.Motion.X = (random.NextDouble() - 0.5) * 0.2;
+                            entityItem.Pos.Motion.Y = random.NextDouble() * 0.1 + 0.1;
+                            entityItem.Pos.Motion.Z = (random.NextDouble() - 0.5) * 0.2;
                         }
                     }
                     return true;
