@@ -15,8 +15,9 @@
     <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
 
-  <!-- Define VSIMGUI when the soft-dependency DLLs are present locally -->
-  <PropertyGroup Condition="Exists('lib\vsimgui\VSImGui.dll')">
+  <!-- VSIMGUI always defined — DLLs are compile-time references only (Private=false, not shipped).
+       Runtime detection via api.ModLoader.IsModEnabled("vsimgui") handles whether the mod is actually installed. -->
+  <PropertyGroup>
     <DefineConstants>$(DefineConstants);VSIMGUI</DefineConstants>
   </PropertyGroup>
 

@@ -70,6 +70,12 @@ jobs:
       - name: Set VINTAGE_STORY env var
         run: echo "VINTAGE_STORY=${{ github.workspace }}/vs_server" >> $GITHUB_ENV
 
+      - name: Fetch vsimgui reference DLLs
+        run: |
+          mkdir -p ${{ env.PROJECT_DIR }}/lib/vsimgui
+          wget -q "https://mods.vintagestory.at/download/85944/vsimgui_1.2.2.zip" -O vsimgui.zip
+          unzip -j vsimgui.zip "*.dll" -d ${{ env.PROJECT_DIR }}/lib/vsimgui
+
       - name: Restore NuGet packages
         run: dotnet restore ${{ env.PROJECT_DIR }}/ChaosCast.csproj
 
