@@ -1,0 +1,15 @@
+{
+    "$schema": "https://moddbcdn.vintagestory.at/schema/modinfo.latest.json",
+    "type": "Code",
+    "side": "Universal",
+    "modid": "chaoscast",
+    "name": "ChaosCast",
+    "authors": [
+        "DomDaddyDerg"
+    ],
+    "description": "Advanced Twitch integration for Vintage Story. Lets viewers trigger in-game chaos — spawns, weather, forge chaos, karma, bounties, escalation, voting, and more. 43+ built-in actions plus a JSON custom action builder.",
+    "version": "0.0.1",
+    "dependencies": {
+        "game": "1.21.0"
+    }
+}

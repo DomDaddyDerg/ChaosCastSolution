@@ -1,0 +1,15 @@
+{
+  "scenarioId": "dotnet-version-upgrade",
+  "operationId": "74f7a811-024c-468f-ab83-46a1f7c47ffd",
+  "description": "Upgrade .NET projects to newer .NET versions",
+  "startTime": "2026-04-22T17:03:29.0332463Z",
+  "lastUpdateTime": "2026-04-22T17:06:21.3475308Z",
+  "stage": "Assessment",
+  "properties": {
+    "currentTask": "02-run-tests",
+    "task:02-run-tests:startedAt": "2026-04-22T17:06:21.3475308Z",
+    "UpgradeTargetFramework": "net10.0",
+    "task:01-upgrade-cakebuild:startedAt": "2026-04-22T17:05:41.8764713Z"
+  },
+  "folderPath": ""
+}

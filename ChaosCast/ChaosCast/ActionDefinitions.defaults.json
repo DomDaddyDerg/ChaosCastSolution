@@ -1,0 +1,1540 @@
+{
+  "Actions": {
+    "heal": {
+      "ActionId": "heal",
+      "DisplayName": "Heal",
+      "Category": "light",
+      "Karma": 2,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ModifyHealth",
+          "Parameters": {
+            "amount": 10,
+            "mode": "add"
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "heal",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Heal",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "💚 {viewer} healed {target} for 10 HP!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "poison": {
+      "ActionId": "poison",
+      "DisplayName": "Poison",
+      "Category": "dark",
+      "Karma": -2,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "DamagePlayer",
+          "Parameters": {
+            "amount": 4,
+            "damageType": "Poison"
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "hurt",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Poison",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "☠️ {viewer} poisoned {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "speed": {
+      "ActionId": "speed",
+      "DisplayName": "Speed Boost",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ModifySpeed",
+          "Parameters": {
+            "multiplier": 1.5,
+            "duration": 30
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "heal",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Heal",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "⚡ {viewer} gave {target} a speed boost (1.5x for 30s)!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "slow": {
+      "ActionId": "slow",
+      "DisplayName": "Slowness",
+      "Category": "dark",
+      "Karma": -1,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ModifySpeed",
+          "Parameters": {
+            "multiplier": 0.4,
+            "duration": 20
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "void",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Poison",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🐌 {viewer} slowed {target} down (0.4x for 20s)!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "feed": {
+      "ActionId": "feed",
+      "DisplayName": "Feed",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ModifySaturation",
+          "Parameters": {
+            "amount": 600,
+            "mode": "add"
+          }
+        },
+        {
+          "Type": "ModifyHealth",
+          "Parameters": {
+            "amount": 5,
+            "mode": "add"
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "heal",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Heal",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🍖 {viewer} fed {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "voidrift": {
+      "ActionId": "voidrift",
+      "DisplayName": "Void Rift",
+      "Category": "dark",
+      "Karma": -2,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ModifyTemporalStability",
+          "Parameters": {
+            "amount": -0.3
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "void",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Void",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🌀 {viewer} tore reality around {target}! Stability draining...",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "astralblessing": {
+      "ActionId": "astralblessing",
+      "DisplayName": "Astral Blessing",
+      "Category": "light",
+      "Karma": 2,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ModifyTemporalStability",
+          "Parameters": {
+            "amount": 0.5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "astral",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Astral",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "✨ {viewer} blessed {target} with cosmic energy! Stability restored!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "spawndrifter": {
+      "ActionId": "spawndrifter",
+      "DisplayName": "Spawn Drifter",
+      "Category": "dark",
+      "Karma": -1,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnEntity",
+          "Parameters": {
+            "entityCode": "game:drifter-normal",
+            "count": 2,
+            "radius": 8
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "void",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Hostile",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "👻 {viewer} summoned drifters around {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "spawnchicken": {
+      "ActionId": "spawnchicken",
+      "DisplayName": "Spawn Chicken",
+      "Category": "neutral",
+      "Karma": 0,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnEntity",
+          "Parameters": {
+            "entityCode": "game:chicken-hen",
+            "count": 5,
+            "radius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "astral",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Friendly",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🐔 {viewer} spawned chickens around {target}! Bawk bawk!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "rain": {
+      "ActionId": "rain",
+      "DisplayName": "Rain",
+      "Category": "neutral",
+      "Karma": 0,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SetWeather",
+          "Parameters": {
+            "weatherType": "rain"
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "🌧️ {viewer} summoned the rain! Dark clouds gather overhead...",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "clearsky": {
+      "ActionId": "clearsky",
+      "DisplayName": "Clear Sky",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SetWeather",
+          "Parameters": {
+            "weatherType": "clear"
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "☀️ {viewer} banished the clouds! Clear skies ahead!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "storm": {
+      "ActionId": "storm",
+      "DisplayName": "Thunderstorm",
+      "Category": "dark",
+      "Karma": -1,
+      "Cooldown": 20,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SetWeather",
+          "Parameters": {
+            "weatherType": "storm"
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "⛈️ {viewer} unleashed a thunderstorm! Lightning splits the sky!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "day": {
+      "ActionId": "day",
+      "DisplayName": "Day",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SetTime",
+          "Parameters": {
+            "timeOfDay": "noon"
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "☀️ {viewer} commanded the sun to its peak! It is now high noon!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "night": {
+      "ActionId": "night",
+      "DisplayName": "Night",
+      "Category": "dark",
+      "Karma": -1,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SetTime",
+          "Parameters": {
+            "timeOfDay": "midnight"
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "🌙 {viewer} plunged the world into darkness! Midnight falls!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "sunrise": {
+      "ActionId": "sunrise",
+      "DisplayName": "Sunrise",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SetTime",
+          "Parameters": {
+            "timeOfDay": "sunrise"
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "🌅 {viewer} summoned the dawn! The sun rises on a new day!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "sunset": {
+      "ActionId": "sunset",
+      "DisplayName": "Sunset",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SetTime",
+          "Parameters": {
+            "timeOfDay": "sunset"
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "🌇 {viewer} hastened the dusk! The sun sinks below the horizon!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "randomtp": {
+      "ActionId": "randomtp",
+      "DisplayName": "Random Teleport",
+      "Category": "neutral",
+      "Karma": 0,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "teleport",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Teleport",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "TeleportPlayer",
+          "Parameters": {
+            "random": true,
+            "randomRadius": 100
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🌀 {viewer} flung {target} into the unknown!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "stoke": {
+      "ActionId": "stoke",
+      "DisplayName": "Stoke Forge",
+      "Category": "neutral",
+      "Karma": 0,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ModifyForgeTemperature",
+          "Parameters": {
+            "amount": 200,
+            "searchRadius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "fire",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🔥 {viewer} stoked {target}'s forge! The flames roar hotter!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "quench": {
+      "ActionId": "quench",
+      "DisplayName": "Quench Forge",
+      "Category": "dark",
+      "Karma": -1,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ModifyForgeTemperature",
+          "Parameters": {
+            "amount": -400,
+            "searchRadius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "steam",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "💧 {viewer} quenched {target}'s forge! The fire hisses and cools!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "meteoriron": {
+      "ActionId": "meteoriron",
+      "DisplayName": "Meteoric Iron",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnItemEntity",
+          "Parameters": {
+            "itemCode": "game:ore-meteoriciron",
+            "count": 2,
+            "radius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "void",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "💫 {viewer} dropped meteoric iron near {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "hammercurse": {
+      "ActionId": "hammercurse",
+      "DisplayName": "Hammer Curse",
+      "Category": "dark",
+      "Karma": -1,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ModifyHeldItemDurability",
+          "Parameters": {
+            "amount": -50,
+            "mode": "add"
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "anvil",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Anvil",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🔨 {viewer} cursed {target}'s tool! Durability damaged!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "toolbreak": {
+      "ActionId": "toolbreak",
+      "DisplayName": "Tool Break",
+      "Category": "dark",
+      "Karma": -2,
+      "Cooldown": 20,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "BreakHeldItem",
+          "Parameters": {
+            "chance": 0.4
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "💥 {viewer} tried to shatter {target}'s tool!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "randomore": {
+      "ActionId": "randomore",
+      "DisplayName": "Random Ore",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnItemEntity",
+          "Parameters": {
+            "itemCode": "game:ore-copper",
+            "count": 2,
+            "radius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "astral",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "⛏️ {viewer} dropped ore near {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "trash": {
+      "ActionId": "trash",
+      "DisplayName": "Trash Drop",
+      "Category": "dark",
+      "Karma": -1,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnItemEntity",
+          "Parameters": {
+            "itemCode": "game:stick",
+            "count": 5,
+            "radius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "void",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Hostile",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🗑️ {viewer} dumped trash around {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "temporalstorm": {
+      "ActionId": "temporalstorm",
+      "DisplayName": "Temporal Storm",
+      "Category": "dark",
+      "Karma": -3,
+      "Cooldown": 20,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ModifyTemporalStabilityRadius",
+          "Parameters": {
+            "amount": -0.2,
+            "radius": 20
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "void",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Void",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "🌪️ {viewer} unleashed a temporal storm near {target}! Reality warps for all nearby!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "spawnlocust": {
+      "ActionId": "spawnlocust",
+      "DisplayName": "Spawn Locust",
+      "Category": "dark",
+      "Karma": -1,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnEntityMultipleTypes",
+          "Parameters": {
+            "entityTypes": ["game:locust-normal", "game:locust-bronze"],
+            "countsPerType": [2, 2],
+            "radius": 8
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "locust",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Hostile",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🦗 {viewer} summoned a locust swarm around {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "spawnwolf": {
+      "ActionId": "spawnwolf",
+      "DisplayName": "Spawn Wolf",
+      "Category": "dark",
+      "Karma": -1,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnEntityMultipleTypes",
+          "Parameters": {
+            "entityTypes": ["game:wolf-male", "game:wolf-female"],
+            "countsPerType": [2, 1],
+            "radius": 8
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "wolf",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Hostile",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🐺 {viewer} summoned a wolf pack around {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "spawnpig": {
+      "ActionId": "spawnpig",
+      "DisplayName": "Spawn Pig",
+      "Category": "neutral",
+      "Karma": 0,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnEntityMultipleTypes",
+          "Parameters": {
+            "entityTypes": ["game:pig-wild-male", "game:pig-wild-female"],
+            "countsPerType": [2, 1],
+            "radius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "astral",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Friendly",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🐷 {viewer} summoned wild pigs around {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "dropingot": {
+      "ActionId": "dropingot",
+      "DisplayName": "Drop Ingot",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnItemEntityRandom",
+          "Parameters": {
+            "itemPool": ["game:ingot-iron", "game:ingot-copper", "game:ingot-tinbronze", "game:ingot-bismuthbronze", "game:ingot-blackbronze", "game:ingot-gold", "game:ingot-silver", "game:ingot-steel"],
+            "count": 1,
+            "radius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "anvil",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🪙 {viewer} dropped an ingot near {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "slag": {
+      "ActionId": "slag",
+      "DisplayName": "Slag Drop",
+      "Category": "dark",
+      "Karma": -1,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnItemEntityRandom",
+          "Parameters": {
+            "itemPool": ["game:metalscrap-iron", "game:metalscrap-copper", "game:metalscrap-tinbronze", "game:stick", "game:drygrass"],
+            "count": 5,
+            "radius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "void",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "💩 {viewer} dumped slag around {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "fooddrop": {
+      "ActionId": "fooddrop",
+      "DisplayName": "Food Drop",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnItemEntityRandom",
+          "Parameters": {
+            "itemPool": ["game:bread-char", "game:fruit-blueberry", "game:fruit-cranberry", "game:vegetable-carrot", "game:vegetable-onion", "game:redmeat-cooked"],
+            "count": 3,
+            "radius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "astral",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Heal",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🍖 {viewer} dropped food near {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "tooldrop": {
+      "ActionId": "tooldrop",
+      "DisplayName": "Tool Drop",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnItemEntityRandom",
+          "Parameters": {
+            "itemPool": ["game:axe-copper", "game:pickaxe-copper", "game:shovel-copper", "game:sword-copper", "game:knife-copper"],
+            "count": 1,
+            "radius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "anvil",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Anvil",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🔨 {viewer} dropped a tool near {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "earthquake": {
+      "ActionId": "earthquake",
+      "DisplayName": "Earthquake",
+      "Category": "dark",
+      "Karma": -2,
+      "Cooldown": 20,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "crash",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Earthquake",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnFallingBlock",
+          "Parameters": {
+            "blockCode": "game:stone-granite",
+            "count": 8,
+            "radius": 10,
+            "heightOffset": 3
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "🌋 {viewer} triggered an earthquake near {target}! The ground trembles!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "meteorshower": {
+      "ActionId": "meteorshower",
+      "DisplayName": "Meteor Shower",
+      "Category": "dark",
+      "Karma": -2,
+      "Cooldown": 25,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "crash",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Meteor",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnFallingBlock",
+          "Parameters": {
+            "blockCode": "game:stone-andesite",
+            "count": 8,
+            "radius": 15,
+            "heightOffset": 5
+          }
+        },
+        {
+          "Type": "SpawnItemEntityRandom",
+          "Parameters": {
+            "itemPool": ["game:ore-meteoriciron"],
+            "count": 3,
+            "radius": 15
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "☄️ {viewer} called down a meteor shower near {target}! The sky burns!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "anvilblessing": {
+      "ActionId": "anvilblessing",
+      "DisplayName": "Anvil Blessing",
+      "Category": "light",
+      "Karma": 2,
+      "Cooldown": 20,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnItemEntityRandom",
+          "Parameters": {
+            "itemPool": [
+              "game:axe-iron",
+              "game:pickaxe-iron",
+              "game:shovel-iron",
+              "game:sword-iron",
+              "game:knife-iron",
+              "game:axe-steel",
+              "game:pickaxe-steel",
+              "game:sword-steel",
+              "game:hammer-iron",
+              "game:chisel-iron"
+            ],
+            "count": 1,
+            "radius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "anvil",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Anvil",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "⚒️ {viewer} blessed {target} with a master-crafted tool from the forge!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "randomhorde": {
+      "ActionId": "randomhorde",
+      "DisplayName": "Random Horde",
+      "Category": "dark",
+      "Karma": -3,
+      "Cooldown": 30,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnEntityRandom",
+          "Parameters": {
+            "entityPool": [
+              "game:drifter-normal",
+              "game:drifter-deep",
+              "game:wolf-male",
+              "game:wolf-female",
+              "game:locust-normal",
+              "game:locust-bronze",
+              "game:hyena-male"
+            ],
+            "count": 6,
+            "radius": 10
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "void",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Hostile",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "💀 {viewer} unleashed a random horde on {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "bossraid": {
+      "ActionId": "bossraid",
+      "DisplayName": "Boss Raid",
+      "Category": "dark",
+      "Karma": -4,
+      "Cooldown": 60,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnEntityMultipleTypes",
+          "Parameters": {
+            "entityTypes": [
+              "game:drifter-nightmare",
+              "game:drifter-deep"
+            ],
+            "countsPerType": [1, 2],
+            "radius": 10
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "deepbell",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Boss",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "💀 {viewer} summoned a BOSS RAID on {target}! A nightmare approaches with escorts!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "drifterinvasion": {
+      "ActionId": "drifterinvasion",
+      "DisplayName": "Drifter Invasion",
+      "Category": "dark",
+      "Karma": -2,
+      "Cooldown": 20,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ConditionalEffect",
+          "Parameters": {
+            "condition": "stability_below",
+            "threshold": 0.3,
+            "trueEffect": {
+              "Type": "SpawnEntity",
+              "Parameters": {
+                "entityCode": "game:drifter-normal",
+                "count": 5,
+                "radius": 8
+              }
+            },
+            "falseEffect": {
+              "Type": "SpawnEntity",
+              "Parameters": {
+                "entityCode": "game:drifter-normal",
+                "count": 3,
+                "radius": 8
+              }
+            }
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "void",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Hostile",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": {
+            "message": "👻 {viewer} triggered a drifter invasion on {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "perfectheat": {
+      "ActionId": "perfectheat",
+      "DisplayName": "Perfect Heat",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ModifyForgeTemperature",
+          "Parameters": {
+            "mode": "optimal",
+            "searchRadius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "fire",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🔥 {viewer} set {target}'s forge to perfect temperature!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "teleport": {
+      "ActionId": "teleport",
+      "DisplayName": "Teleport",
+      "Category": "neutral",
+      "Karma": 0,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "teleport",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": {
+            "particleType": "Teleport",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "TeleportPlayer",
+          "Parameters": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🌀 {viewer} teleported {target}!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    },
+    "give": {
+      "ActionId": "give",
+      "DisplayName": "Give Item",
+      "Category": "neutral",
+      "Karma": 0,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnItemEntity",
+          "Parameters": {
+            "item": "",
+            "count": 1,
+            "radius": 5
+          }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": {
+            "sound": "astral",
+            "atPlayer": true
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": {
+            "message": "🎁 {viewer} gave {target} an item!",
+            "chatType": "Notification"
+          }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": true
+    }
+  }
+}

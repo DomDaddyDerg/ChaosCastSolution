@@ -1,0 +1,195 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\$(Configuration)\Mods\mod</OutputPath>
+    <Nullable>enable</Nullable>
+    <AssemblyName>ChaosCast</AssemblyName>
+    <RootNamespace>ChaosCast</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(VINTAGE_STORY)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VSSurvivalMod">
+      <HintPath>$(VINTAGE_STORY)/Mods/VSSurvivalMod.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VSEssentials">
+      <HintPath>$(VINTAGE_STORY)/Mods/VSEssentials.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VSCreativeMod">
+      <HintPath>$(VINTAGE_STORY)/Mods/VSCreativeMod.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(VINTAGE_STORY)/Lib/Newtonsoft.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(VINTAGE_STORY)/Lib/0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(VINTAGE_STORY)/VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="protobuf-net">
+      <HintPath>$(VINTAGE_STORY)/Lib/protobuf-net.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="cairo-sharp">
+      <HintPath>$(VINTAGE_STORY)/Lib/cairo-sharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>$(VINTAGE_STORY)/Lib/Microsoft.Data.Sqlite.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- vsimgui soft dependency — compile-time only, not shipped with mod -->
+    <Reference Include="ImGuiNET">
+      <HintPath>lib\vsimgui\ImGui.NET.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VSImGui">
+      <HintPath>lib\vsimgui\VSImGui.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ImNodes">
+      <HintPath>lib\vsimgui\ImNodes.NET.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ImPlot">
+      <HintPath>lib\vsimgui\ImPlot.NET.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- toastlib soft dependency — compile-time only, not shipped with mod -->
+    <Reference Include="Toastlib">
+      <HintPath>lib\toastlib\toastlib.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- configlib soft dependency — compile-time only, not shipped with mod -->
+    <Reference Include="configlib">
+      <HintPath>lib\configlib\configlib.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- AutoConfigLib soft dependency — compile-time only, not shipped with mod -->
+    <Reference Include="AutoConfigLib">
+      <HintPath>lib\AutoConfigLib\AutoConfigLib.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="modinfo.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- Bundled default action definitions. The mod seeds ModConfig/ChaosCast/ActionDefinitions.json
+         from this file on first run only (never overwrites existing config). -->
+    <Content Include="ActionDefinitions.defaults.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="modicon.png" Condition="Exists('modicon.png')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="CheckLists\Complete\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <!-- Remove stale DLLs from previous assembly name to prevent "multiple .dll files with ModSystems" error -->
+  <Target Name="CleanStaleDlls" BeforeTargets="Build">
+    <Delete Files="$(OutputPath)\TwitchVsIntegrationProject.dll" Condition="Exists('$(OutputPath)\TwitchVsIntegrationProject.dll')" />
+    <Delete Files="$(OutputPath)\TwitchVsIntegrationProject.deps.json" Condition="Exists('$(OutputPath)\TwitchVsIntegrationProject.deps.json')" />
+    <Delete Files="$(OutputPath)\TwitchVsIntegrationProject.pdb" Condition="Exists('$(OutputPath)\TwitchVsIntegrationProject.pdb')" />
+  </Target>
+
+  <Target Name="DeployToVintageStory" AfterTargets="Build" Condition="'$(CI)' != 'true'">
+    <PropertyGroup>
+      <VintageStoryDataPath>$(APPDATA)\VintageStoryData\Mods\chaoscast</VintageStoryDataPath>
+    </PropertyGroup>
+    <MakeDir Directories="$(VintageStoryDataPath)" Condition="!Exists('$(VintageStoryDataPath)')" />
+    <ItemGroup>
+      <DeployFiles Include="$(OutputPath)\**\*.*" Exclude="$(OutputPath)\Mods\**" />
+    </ItemGroup>
+    <Copy SourceFiles="@(DeployFiles)" DestinationFolder="$(VintageStoryDataPath)\%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="[ChaosCast] Mod deployed to $(VintageStoryDataPath)" />
+  </Target>
+
+  <!--
+    Package target — run via: dotnet build -c Release -t:Package
+    Produces: bin\Release\package\ChaosCast-{version}-alpha.zip
+    Contains only the files ModDB expects: DLL, modinfo.json, assets, defaults JSON.
+    Does NOT include StreamerBotConfig.json, PDBs, source, obj, or docs.
+  -->
+  <Target Name="Package" DependsOnTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <PackageDir>$(MSBuildProjectDirectory)\bin\Release\package</PackageDir>
+      <PackageStageDir>$(PackageDir)\_stage</PackageStageDir>
+      <ModVersion>0.0.1</ModVersion>
+      <ZipName>ChaosCast-$(ModVersion)-alpha.zip</ZipName>
+    </PropertyGroup>
+
+    <!-- Clean and recreate staging area -->
+    <RemoveDir Directories="$(PackageStageDir)" />
+    <MakeDir Directories="$(PackageStageDir)" />
+
+    <!-- Copy DLL -->
+    <Copy SourceFiles="$(OutputPath)\ChaosCast.dll"
+          DestinationFolder="$(PackageStageDir)" />
+
+    <!-- Copy modinfo.json -->
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\modinfo.json"
+          DestinationFolder="$(PackageStageDir)" />
+
+    <!-- Copy modicon if it exists -->
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\modicon.png"
+          DestinationFolder="$(PackageStageDir)"
+          Condition="Exists('$(MSBuildProjectDirectory)\modicon.png')" />
+
+    <!-- Copy ActionDefinitions defaults -->
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\ActionDefinitions.defaults.json"
+          DestinationFolder="$(PackageStageDir)"
+          Condition="Exists('$(MSBuildProjectDirectory)\ActionDefinitions.defaults.json')" />
+
+    <!-- Copy assets folder -->
+    <ItemGroup>
+      <AssetFiles Include="$(MSBuildProjectDirectory)\assets\**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(AssetFiles)"
+          DestinationFolder="$(PackageStageDir)\assets\%(RecursiveDir)" />
+
+    <!-- Zip the staged files -->
+    <MakeDir Directories="$(PackageDir)" />
+    <Delete Files="$(PackageDir)\$(ZipName)" Condition="Exists('$(PackageDir)\$(ZipName)')" />
+    <ZipDirectory SourceDirectory="$(PackageStageDir)"
+                  DestinationFile="$(PackageDir)\$(ZipName)" />
+
+    <!-- Clean up staging -->
+    <RemoveDir Directories="$(PackageStageDir)" />
+
+    <Message Importance="high" Text="[ChaosCast] Package ready: $(PackageDir)\$(ZipName)" />
+  </Target>
+
+  </Project>

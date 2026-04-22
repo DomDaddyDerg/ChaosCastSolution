@@ -1,0 +1,85 @@
+# CI — builds and validates ChaosCast on every push and PR to dev/main.
+#
+# What this does:
+#   1. Downloads the Vintage Story dedicated server tarball (provides all referenced DLLs)
+#   2. Runs: dotnet build -c Release -t:Package
+#      Produces: ChaosCast/ChaosCast/bin/Release/package/ChaosCast-{version}-alpha.zip
+#   3. Uploads the zip as a workflow artifact on branch pushes (not on PRs)
+#
+# To update the VS version: change VS_VERSION to match a tarball on cdn.vintagestory.at
+
+name: Build & Validate
+
+on:
+  push:
+    branches: [dev, main, upgrade-to-NET10]
+  pull_request:
+    branches: [dev, main]
+
+env:
+  VS_VERSION: '1.21.6'
+  PROJECT_DIR: ChaosCast/ChaosCast
+
+jobs:
+  build:
+    name: Build mod
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Cache Vintage Story server
+        id: vs-cache
+        uses: actions/cache@v4
+        with:
+          path: vs_server
+          key: vs-server-linux-${{ env.VS_VERSION }}
+
+      - name: Download Vintage Story server
+        if: steps.vs-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p vs_server
+          wget -q \
+            "https://cdn.vintagestory.at/gamefiles/stable/vs_server_linux-x64_${{ env.VS_VERSION }}.tar.gz" \
+            -O vs_server.tar.gz
+          tar -xzf vs_server.tar.gz -C vs_server
+
+      - name: Verify VS server structure
+        run: |
+          if [ ! -f "vs_server/VintagestoryAPI.dll" ]; then
+            echo "::error::VintagestoryAPI.dll not found at vs_server root."
+            ls vs_server/
+            exit 1
+          fi
+          echo "VS server OK"
+
+      - name: Set VINTAGE_STORY env var
+        run: echo "VINTAGE_STORY=${{ github.workspace }}/vs_server" >> $GITHUB_ENV
+
+      - name: Restore NuGet packages
+        run: dotnet restore ${{ env.PROJECT_DIR }}/ChaosCast.csproj
+
+      - name: Build & Package
+        run: dotnet build ${{ env.PROJECT_DIR }}/ChaosCast.csproj -c Release -t:Package --no-restore
+
+      - name: Read version from modinfo.json
+        id: modinfo
+        run: |
+          VERSION=$(jq -r '.version' ${{ env.PROJECT_DIR }}/modinfo.json)
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+          echo "zip=${{ env.PROJECT_DIR }}/bin/Release/package/ChaosCast-${VERSION}-alpha.zip" >> $GITHUB_OUTPUT
+
+      - name: Upload build artifact
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChaosCast-${{ steps.modinfo.outputs.version }}-alpha
+          path: ${{ steps.modinfo.outputs.zip }}
+          retention-days: 14
+          if-no-files-found: error

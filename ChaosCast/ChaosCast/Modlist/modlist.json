@@ -1,0 +1,1480 @@
+{
+    "Mods": [
+        {
+            "Name": "A Culinary Artillery Experimental",
+            "Version": "2.0.0-dev.11",
+            "ModId": "aculinaryartillery",
+            "Side": "both",
+            "Description": "An armory of tools for food-based mods and modpack makers",
+            "url_mod": "https://mods.vintagestory.at/show/mod/4151",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/ACulinaryArtillery%2B2_2f888e9bb1a774f01daab72af0b48e28.zip?dl=ACulinaryArtillery%202.0.0-dev.11.zip"
+        },
+        {
+            "Name": "The Age of Confession",
+            "Version": "2.1.5",
+            "ModId": "ageofconfession",
+            "Side": "both",
+            "Description": "It's time to give your existence a purpose. You are the chosen one to bring the word to the people",
+            "url_mod": "https://mods.vintagestory.at/show/mod/9391",
+            "installed_download_url": null
+        },
+        {
+            "Name": "Alchemistry",
+            "Version": "1.0.2",
+            "ModId": "alchemistry",
+            "Side": "both",
+            "Description": "This mod makes it so Alchemy potions will be crafted using Lavoisier and Expanded Foods, like for ChemistryLib.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/12687",
+            "installed_download_url": null
+        },
+        {
+            "Name": "Alchemy",
+            "Version": "1.8.2",
+            "ModId": "alchemy",
+            "Side": "both",
+            "Description": "An alchemy mod that adds a couple of player enhancing potions.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/487",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/alchemy_1.8.2_7aa5c9132c4d6354edd885086a4d8a6e.zip?dl=alchemy_1.8.2.zip"
+        },
+        {
+            "Name": "Aldi's Classes",
+            "Version": "1.12.7",
+            "ModId": "aldiclasses",
+            "Side": "both",
+            "Description": "All-new classes alongside reimagined favorites!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/31627",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/aldiclasses1.12.7_ba8a946252d7b2a12ef647a2d4ca7490.zip?dl=aldiclasses1.12.7.zip"
+        },
+        {
+            "Name": "AllHelveWorkable",
+            "Version": "1.0.1",
+            "ModId": "allhelveworkable",
+            "Side": "server",
+            "Description": "Helve hammers can work any items.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/21390",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/allhelveworkable_1.0_0eaabdce5a6cacffdf34766e1fb0e2b2.zip?dl=allhelveworkable_1.0.1.zip"
+        },
+        {
+            "Name": "Animal cages",
+            "Version": "4.0.2",
+            "ModId": "animalcages",
+            "Side": "both",
+            "Description": "Mod that adds cages for animals so you can catch, transport and display them.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/1194",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/animalcages_v4.0.2_860c33bdc6b10e72840b776d9bd8fc0e.zip?dl=animalcages_v4.0.2.zip"
+        },
+        {
+            "Name": "Grapes and wine",
+            "Version": "1.3.1",
+            "ModId": "apegrapes",
+            "Side": "both",
+            "Description": "Adds grapes and grape vines/bushes",
+            "url_mod": "https://mods.vintagestory.at/show/mod/15276",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/apegrapes-v1.21.1-1._e7b058369c376b8da770e04684911575.zip?dl=apegrapes-v1.21.1-1.3.1.zip"
+        },
+        {
+            "Name": "More Lanterns",
+            "Version": "1.3.5",
+            "ModId": "apelanterns",
+            "Side": "both",
+            "Description": "Adds a variety of decorative and useful lanterns",
+            "url_mod": "https://mods.vintagestory.at/show/mod/14471",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/apelanterns-v1.21.1-_f4df8cb693f752bd1d7983cd02a53a56.zip?dl=apelanterns-v1.21.1-1.3.5.zip"
+        },
+        {
+            "Name": "Unleaded Windows",
+            "Version": "1.4.0",
+            "ModId": "apewindows",
+            "Side": "both",
+            "Description": "Craft windows without the need of lead ingots.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/13319",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/apewindows-v1.21.0-1_017ce2d1d1cfa4889e2c21cf2c32882f.zip?dl=apewindows-v1.21.0-1.4.0.zip"
+        },
+        {
+            "Name": "Combat Overhaul : Armory",
+            "Version": "1.10.2",
+            "ModId": "armory",
+            "Side": "both",
+            "Description": "Weapons, shields and armor",
+            "url_mod": "https://mods.vintagestory.at/show/mod/15285",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/armory_1.10.2_b4beb9240ae459c8bcc3ddd21ac64bb6.zip?dl=armory_1.10.2.zip"
+        },
+        {
+            "Name": "Attribute Rendering Library",
+            "Version": "2.8.1",
+            "ModId": "attributerenderinglibrary",
+            "Side": "both",
+            "Description": "Attribute-based variant system for rendering things and much more.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/26831",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/AttributeRenderingLi_692780af77a7a9c7e6efb1b95ae69a5d.zip?dl=AttributeRenderingLibrary-v2.8.1.zip"
+        },
+        {
+            "Name": "Better Arrows",
+            "Version": "1.0.1",
+            "ModId": "betterarrows",
+            "Side": "both",
+            "Description": "Increases damage of arrows and lowers their break chance",
+            "url_mod": "https://mods.vintagestory.at/show/mod/18827",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/betterarrows-1.0.1_db78e277df9d067c75782a88f2f74494.zip?dl=betterarrows-1.0.1.zip"
+        },
+        {
+            "Name": "Better Firepit",
+            "Version": "1.2.0",
+            "ModId": "betterfirepit",
+            "Side": "server",
+            "Description": "A Vintage Story mod to improve the firepit's behaviour",
+            "url_mod": "https://mods.vintagestory.at/show/mod/5589",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/BetterFirepit-1.2.0_ec4a6badae6fa83aeae0634a53401725.zip?dl=BetterFirepit-1.2.0.zip"
+        },
+        {
+            "Name": "Better forest",
+            "Version": "0.1.2",
+            "ModId": "betterforest",
+            "Side": "server",
+            "Description": "Improved forest and tree generation. No new blocks. No impact on performance. Only server side",
+            "url_mod": "https://mods.vintagestory.at/show/mod/19421",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/BetterForest_0.1.2_b2c2dce76416ead1e077c4ea2bc40090.zip?dl=BetterForest_0.1.2.zip"
+        },
+        {
+            "Name": "BetterHopper",
+            "Version": "1.2.1",
+            "ModId": "betterhopper",
+            "Side": "both",
+            "Description": "Add a better hopper to the game, which can pull items two block over it.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/26455",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/betterhopper_1.2.1_590c410beaa3b8fca08d220ec57ec60b.zip?dl=betterhopper_1.2.1.zip"
+        },
+        {
+            "Name": "BetterRuins",
+            "Version": "0.5.7",
+            "ModId": "betterruins",
+            "Side": "both",
+            "Description": "Adds a lot of structures to the worldgen over and underground.\nBuilders: Bellcross, Dampus, hřbitovník , Ifoz, Marlim, Ogdred, OnBean, Tiggetagg, Sirayne,\nPar, Quentin, StAdrian, SamGray, Tiggetagg, Vilderos, Virrnogamr, Freian, FemurSnapper,\nyapludepatte, Grendelbiter, AceGamePython, RowdyArt, Nybygget, ShikiTochi, Grue\nWriters: Blinky Dorf, Ifoz, dazedandconfused, GentleBoyHell, Joe Silent, moronwmachinegun,\nFullPlateArmor, Quilladile\nRecipes: Azriel, Pal_5000",
+            "url_mod": "https://mods.vintagestory.at/show/mod/3829",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/BetterRuinsv0.5.7_a7bc0216f415847225e4ed11b8efb83e.zip?dl=BetterRuinsv0.5.7.zip"
+        },
+        {
+            "Name": "BetterTraders",
+            "Version": "0.1.0",
+            "ModId": "bettertraders",
+            "Side": "server",
+            "Description": "Replaces vanilla traders with new trader structures.\nBuilders: StAdrian, Bellcross, Sirayne, NiclAss",
+            "url_mod": "https://mods.vintagestory.at/show/mod/6160",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/BetterTradersv0.1.0_a849efca5f57a3e0887631c5894a6554.zip?dl=BetterTradersv0.1.0.zip"
+        },
+        {
+            "Name": "Bigger Pockets",
+            "Version": "1.0.6",
+            "ModId": "biggerpockets",
+            "Side": "both",
+            "Description": "Doubles item stack sizes!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/18935",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/biggerpocketsv1.0.6_6cec9089e1a10021144f1f0fb972a85c.zip?dl=biggerpocketsv1.0.6.zip"
+        },
+        {
+            "Name": "Blacksmith Enhancements",
+            "Version": "1.1.6",
+            "ModId": "blacksmithenhancements",
+            "Side": "both",
+            "Description": "Bring smithing to the next level",
+            "url_mod": "https://mods.vintagestory.at/show/mod/9137",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/blacksmithenhancemen_49d8bd84382925430d011a7002ab58d8.zip?dl=blacksmithenhancements_1.1.6.zip"
+        },
+        {
+            "Name": "Blacksmithname",
+            "Version": "1.2.7",
+            "ModId": "blacksmithname",
+            "Side": "both",
+            "Description": "Add name to forged items",
+            "url_mod": "https://mods.vintagestory.at/show/mod/1910",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/blacksmithname_1.2.7_523ea8b266ebb1226b0b11a519e7cdf5.zip?dl=blacksmithname_1.2.7.zip"
+        },
+        {
+            "Name": "Bottoms Up!",
+            "Version": "1.2.0",
+            "ModId": "bottomsup",
+            "Side": "both",
+            "Description": "Adds fancy glass bottles",
+            "url_mod": "https://mods.vintagestory.at/show/mod/32456",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/BottomsUp_v1.2.0_9ed2b0684b67059676c5dba6ab6de4e4.zip?dl=BottomsUp_v1.2.0.zip"
+        },
+        {
+            "Name": "Bricklayer Glassmaking Compat(forked)",
+            "Version": "0.0.1",
+            "ModId": "bricklayerglassmakingcompatfork",
+            "Side": "both",
+            "Description": "Making glass items from bricklayers work with glassmaking mod",
+            "url_mod": "https://mods.vintagestory.at/show/mod/33012",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/bricklayerglassmakin_497ed0c4ef67cc0b2171f9795d09af45.zip?dl=bricklayerglassmakingcompatfork_v0.0.1.zip"
+        },
+        {
+            "Name": "Bricklayers",
+            "Version": "3.1.6",
+            "ModId": "bricklayers",
+            "Side": "both",
+            "Description": "Bricks and stones may break bones.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/329",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/bricklayers-3.1.6_cd219f1543ee242510bd633c63fe7a6c.zip?dl=bricklayers-3.1.6.zip"
+        },
+        {
+            "Name": "Butchering",
+            "Version": "1.12.0",
+            "ModId": "butchering",
+            "Side": "both",
+            "Description": "Carry animals back to your place for proper butchering.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/7966",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/butchering_1.12.0_d985c31e985758d40d62f0602ed5b6f2.zip?dl=butchering_1.12.0.zip"
+        },
+        {
+            "Name": "Butchering Compat Patch",
+            "Version": "1.1.0",
+            "ModId": "butcheringcompatpatch",
+            "Side": "both",
+            "Description": "Butchering compatibility patch for FotSA (felinae, elephantidae, spheniscidae, sirenia) and others",
+            "url_mod": "https://mods.vintagestory.at/show/mod/17650",
+            "installed_download_url": null
+        },
+        {
+            "Name": "CAN Jewelry",
+            "Version": "0.5.22",
+            "ModId": "canjewelry",
+            "Side": "both",
+            "Description": "Gems and jewelry with buffs.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/5539",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/canjewelry_0.5.22_eb8601b1332c3084696f90ab783e71cf.zip?dl=canjewelry_0.5.22.zip"
+        },
+        {
+            "Name": "Canoe Mod: Circuit's Patch",
+            "Version": "2.0.0",
+            "ModId": "canoemodcircuitspatch",
+            "Side": "both",
+            "Description": "Patches Unofficial 1.21.x Canoe Mod by goonalgaib (original by iuno) with a few personal tweaks.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/30261",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/canoemodcircuitspatc_78384bb2ba546c396212d4f806669b18.zip?dl=canoemodcircuitspatch_2.0.0.zip"
+        },
+        {
+            "Name": "Canoe mod 1.21",
+            "Version": "1.0.4",
+            "ModId": "canoemode",
+            "Side": "both",
+            "Description": "Adds woodtyped oars and a birchbark canoe.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/28800",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/canoemod%2B1.21_e64c59da0e8f57cfe5072871e8133c19.zip?dl=canoemod%201.21.zip"
+        },
+        {
+            "Name": "Carry On",
+            "Version": "1.13.0-pre.3",
+            "ModId": "carryon",
+            "Side": "both",
+            "Description": "Adds the capability to carry various things",
+            "url_mod": "https://mods.vintagestory.at/show/mod/4405",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/CarryOn-1.21.0_v1.13_ba15064565aac2c6b43b39d95c6ff82a.zip?dl=CarryOn-1.21.0_v1.13.0-pre.3.zip"
+        },
+        {
+            "Name": "Chiseled Block Retention",
+            "Version": "2.0.1",
+            "ModId": "cbr",
+            "Side": "both",
+            "Description": "Makes it so chiseled blocks are always solid",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25673",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/ChiseledBlockRetenti_b43732bded8947dd50eba7abf322a4bd.zip?dl=ChiseledBlockRetention-2.0.1.zip"
+        },
+        {
+            "Name": "chiseltools",
+            "Version": "1.16.2",
+            "ModId": "chiseltools",
+            "Side": "both",
+            "Description": "Quentin's Chiseling Tools'",
+            "url_mod": "https://mods.vintagestory.at/show/mod/2751",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/chiseltools1.16.2_e22dc1a23f70a72cf8499fb42d6c677c.zip?dl=chiseltools1.16.2.zip"
+        },
+        {
+            "Name": "Clay Casting",
+            "Version": "1.3.4",
+            "ModId": "claycasting",
+            "Side": "both",
+            "Description": "Adds plaster molds for quick clay production",
+            "url_mod": "https://mods.vintagestory.at/show/mod/9094",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/claycasting-v1.3.4_2189db69c49e6e7cfc943237803dbc52.zip?dl=claycasting-v1.3.4.zip"
+        },
+        {
+            "Name": "Clayworks",
+            "Version": "0.5.4",
+            "ModId": "clayworks",
+            "Side": "both",
+            "Description": "Dyable clay and beehive kiln support.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/19091",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/clayworks_0.5.4_75eec48c3e057fb6b316f8e08b9ce592.zip?dl=clayworks_0.5.4.zip"
+        },
+        {
+            "Name": "Coinage",
+            "Version": "2.0.6",
+            "ModId": "coinage",
+            "Side": "both",
+            "Description": "Adds customizable coins and coinmaking tools to the game",
+            "url_mod": "https://mods.vintagestory.at/show/mod/3001",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/coinage-2.0.6_5fa7ecf44d269514552638457f792dd5.zip?dl=coinage-2.0.6.zip"
+        },
+        {
+            "Name": "Coin Belt and Keys",
+            "Version": "0.0.2",
+            "ModId": "coinbelt-keys",
+            "Side": "both",
+            "Description": "A belt to hold coins from the mod Coinage",
+            "url_mod": "https://mods.vintagestory.at/show/mod/20973",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/coinbelt-keys-0.0.2_d6af10c6d5d50fec0c27ffa2bbd76bef.zip?dl=coinbelt-keys-0.0.2.zip"
+        },
+        {
+            "Name": "Combat Overhaul Reanimated",
+            "Version": "1.0.0",
+            "ModId": "combat-overhaul-reanimated",
+            "Side": "both",
+            "Description": "Adds new animations to weapons from Combat Overhaul!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/21370",
+            "installed_download_url": null
+        },
+        {
+            "Name": "Combat Overhaul",
+            "Version": "0.16.16",
+            "ModId": "combatoverhaul",
+            "Side": "both",
+            "Description": "",
+            "url_mod": "https://mods.vintagestory.at/show/mod/12614",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/combatoverhaul_0.16._6c374bce7c10faa776252740f56a4da6.zip?dl=combatoverhaul_0.16.16.zip"
+        },
+        {
+            "Name": "CommonLib",
+            "Version": "2.8.0",
+            "ModId": "commonlib",
+            "Side": "both",
+            "Description": null,
+            "url_mod": "https://mods.vintagestory.at/show/mod/5457",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/CommonLib_VS1.21.1_n_d3341cb58f69383bf44c257c1ff89757.zip?dl=CommonLib_VS1.21.1_net8_v2.8.0.zip"
+        },
+        {
+            "Name": "Dampened Anvil",
+            "Version": "1.1.2-rc.1",
+            "ModId": "dampenedanvil",
+            "Side": "both",
+            "Description": "Mind your neighbors. Dampen your anvil.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/22531",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/dampenedanvil_1.1.2-_31ebc92502b5f17978d1fd3044271d10.zip?dl=dampenedanvil_1.1.2-rc.1.zip"
+        },
+        {
+            "Name": "Dana Tweaks",
+            "Version": "3.7.2",
+            "ModId": "danatweaks",
+            "Side": "both",
+            "Description": "Various tweaks",
+            "url_mod": "https://mods.vintagestory.at/show/mod/2531",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/DanaTweaks-v3.7.2_5043abcd72a7a5f0f0a3680daf8a987b.zip?dl=DanaTweaks-v3.7.2.zip"
+        },
+        {
+            "Name": "Darce's Drifters Redone",
+            "Version": "1.2.81",
+            "ModId": "darcesdriftersredone",
+            "Side": "both",
+            "Description": "Visual drifter rework, with models redone from Darce's Rust & Rot. Includes compability for G3rste's Cats and Combat Overhaul.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25180",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/DarcesDriftersRedone_37e05c6aee9f65b26877cf897a303e96.zip?dl=DarcesDriftersRedone-1.2.81.zip"
+        },
+        {
+            "Name": "Diverse Diets",
+            "Version": "1.0.3",
+            "ModId": "diversediets",
+            "Side": "both",
+            "Description": "Allows certain foods to be used for feeding animals and placed in troughs",
+            "url_mod": "https://mods.vintagestory.at/show/mod/23720",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/DiverseDiets-v1.0.3_16f8c900c5cbe3c5190989915fc66abf.zip?dl=DiverseDiets-v1.0.3.zip"
+        },
+        {
+            "Name": "Draconis",
+            "Version": "1.3.0-rc.8",
+            "ModId": "draconis",
+            "Side": "both",
+            "Description": "There be dragons...",
+            "url_mod": "https://mods.vintagestory.at/show/mod/27022",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/draconis_1.3.0-rc.8_a7e41ef9013387a4d8248cc02ec6cf6d.zip?dl=draconis_1.3.0-rc.8.zip"
+        },
+        {
+            "Name": "Dressmakers",
+            "Version": "1.7.5",
+            "ModId": "dressmakers",
+            "Side": "both",
+            "Description": "Craft and trade beautiful clothing items.\nRequires Tailor's Delight 2.0.0 or better, and Expanded Matter 3.3.0 or better.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/12621",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/dressmakers-1.7.5_65a01cd9d075e04235f610d83547729c.zip?dl=dressmakers-1.7.5.zip"
+        },
+        {
+            "Name": "Auto Map Markers",
+            "Version": "4.0.4",
+            "ModId": "egocaribautomapmarkers",
+            "Side": "both",
+            "Description": "Automatically adds map markers to your map when you interact with certain objects. Fully configurable.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/797",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/Auto%2BMap%2BMarkers%2B4.0_9bb199d49d893246f075fcb75639f910.zip?dl=Auto%20Map%20Markers%204.0.4%20-%20Vintagestory%201.21.zip"
+        },
+        {
+            "Name": "Electrical Progressive: Basics",
+            "Version": "2.6.7",
+            "ModId": "electricalprogressivebasics",
+            "Side": "both",
+            "Description": "Basic electrical devices.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/21787",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/electricalprogressiv_779c44dd925fd6adbd3dc27e216b62c0.zip?dl=electricalprogressivebasics_2.6.7.zip"
+        },
+        {
+            "Name": "Electrical Progressive: Core",
+            "Version": "2.6.6",
+            "ModId": "electricalprogressivecore",
+            "Side": "both",
+            "Description": "Electrical logic library.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/21786",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/electricalprogressiv_ee3ca05243f83494be49f2c089fbd4c8.zip?dl=electricalprogressivecore_2.6.6.zip"
+        },
+        {
+            "Name": "Electrical Progressive: Equipment",
+            "Version": "2.6.0",
+            "ModId": "electricalprogressiveequipment",
+            "Side": "both",
+            "Description": "Electric weapons, armor and tools",
+            "url_mod": "https://mods.vintagestory.at/show/mod/21789",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/electricalprogressiv_08207382171bbf54a3dc1f5a0c2b3c87.zip?dl=electricalprogressiveequipment_2.6.0.zip"
+        },
+        {
+            "Name": "Electrical Progressive: Industry",
+            "Version": "0.5.1",
+            "ModId": "electricalprogressiveindustry",
+            "Side": "both",
+            "Description": "Industrial electrical devices!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/30426",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/electricalprogressiv_b31cb68032e33d1560c299099970c7b2.zip?dl=electricalprogressiveindustry_0.5.1.zip"
+        },
+        {
+            "Name": "Electrical Progressive: QoL",
+            "Version": "2.6.10",
+            "ModId": "electricalprogressiveqol",
+            "Side": "both",
+            "Description": "Additional electrical devices!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/21788",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/electricalprogressiv_9f253796f3bbd9d585e9555d265a7910.zip?dl=electricalprogressiveqol_2.6.10.zip"
+        },
+        {
+            "Name": "Expanded Matter",
+            "Version": "3.4.2",
+            "ModId": "em",
+            "Side": "both",
+            "Description": "A library that extends the base game with new materials and variants.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/2086",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/expanded_matter-3.4._725745f416c4b7371a0a3b3731b0fea8.zip?dl=expanded_matter-3.4.2.zip"
+        },
+        {
+            "Name": "Envelopes",
+            "Version": "2.7.0",
+            "ModId": "envelopes",
+            "Side": "both",
+            "Description": "Adds envelopes and parcels to the game, sealable with wax",
+            "url_mod": "https://mods.vintagestory.at/show/mod/19957",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/envelopes_2.7.0_2683e87d7557c14f58311ffbb037daf4.zip?dl=envelopes_2.7.0.zip"
+        },
+        {
+            "Name": "Expanded Foods",
+            "Version": "2.0.0-dev.7",
+            "ModId": "expandedfoods",
+            "Side": "both",
+            "Description": "New recipes for existing food types.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/28",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/ExpandedFoods%2B2.0.0-_d1a911df38ef2a8bb18aa83bd7ce8e41.zip?dl=ExpandedFoods%202.0.0-dev.7.zip"
+        },
+        {
+            "Name": "Expanded Molds",
+            "Version": "1.2.0",
+            "ModId": "expandedmolds",
+            "Side": "both",
+            "Description": "A mod designed to expand upon the vanilla metal casting experience.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/17359",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/Expanded%2BMolds%2B1.2.0_b939e66905fe89e423227fa4b04093a7.zip?dl=Expanded%20Molds%201.2.0.zip"
+        },
+        {
+            "Name": "Extra Info",
+            "Version": "1.11.2",
+            "ModId": "extrainfo",
+            "Side": "client",
+            "Description": "Useful information for handbook, blocks, items and entities",
+            "url_mod": "https://mods.vintagestory.at/show/mod/7214",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/ExtraInfo-v1.11.2_0549e542a048b2ffb9bd7632c92dc6e0.zip?dl=ExtraInfo-v1.11.2.zip"
+        },
+        {
+            "Name": "Fast Breeding",
+            "Version": "0.0.26",
+            "ModId": "fastbreeding",
+            "Side": "server",
+            "Description": "Alter animal breeding times",
+            "url_mod": "https://mods.vintagestory.at/show/mod/23274",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/fast-breeding_0.0.26_40b955d63dd2d14e21bc91ce7cb28e05.zip?dl=fast-breeding_0.0.26.zip"
+        },
+        {
+            "Name": "FastKnapping",
+            "Version": "1.0.0",
+            "ModId": "fastknapping",
+            "Side": "both",
+            "Description": "Speed up the delay between clicks when knapping.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/23631",
+            "installed_download_url": null
+        },
+        {
+            "Name": "FirepitsHeatOvens",
+            "Version": "1.0.0",
+            "ModId": "firepitsheatovens",
+            "Side": "both",
+            "Description": "To be added",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25312",
+            "installed_download_url": null
+        },
+        {
+            "Name": "FoodShelves",
+            "Version": "2.3.3",
+            "ModId": "foodshelves",
+            "Side": "both",
+            "Description": "Contains various food shelves and food storage, mainly made to be used alongside Expanded Foods.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/13865",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/foodshelves_2.3.3_bbbfc9c55cd83336e532481c330c3094.zip?dl=foodshelves_2.3.3.zip"
+        },
+        {
+            "Name": "From Golden Combs",
+            "Version": "1.9.4",
+            "ModId": "fromgoldencombs",
+            "Side": "both",
+            "Description": "Adding depth, variety, and complexity to Vintage Apiculture",
+            "url_mod": "https://mods.vintagestory.at/show/mod/1373",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/FromGoldenCombs-1.21_4f770d2b1fad9b1b78c098614ac8dee7.zip?dl=FromGoldenCombs-1.21-v1.9.4.zip"
+        },
+        {
+            "Name": "Fueled Wearable Light",
+            "Version": "1.2.0",
+            "ModId": "fueledwearablelights",
+            "Side": "both",
+            "Description": "",
+            "url_mod": "https://mods.vintagestory.at/show/mod/27875",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/fueledwearablelights_2f498d014e2f7eb5ac9f6a5552db2350.zip?dl=fueledwearablelights_1.2.0.zip"
+        },
+        {
+            "Name": "GiMap",
+            "Version": "1.6.0",
+            "ModId": "gimap",
+            "Side": "client",
+            "Description": "Ultimative map",
+            "url_mod": "https://mods.vintagestory.at/show/mod/36336",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/gimap_1.6.0_d86f223d00d2f9c640e35ab3eb3b31f6.zip?dl=gimap_1.6.0.zip"
+        },
+        {
+            "Name": "Glassmaking",
+            "Version": "1.5.2",
+            "ModId": "glassmaking",
+            "Side": "both",
+            "Description": "Core system for melting and processing glass",
+            "url_mod": "https://mods.vintagestory.at/show/mod/2380",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/glassmaking_v1.5.2_a9889348560190d9dbfc371d20c8eea5.zip?dl=glassmaking_v1.5.2.zip"
+        },
+        {
+            "Name": "Glass roof",
+            "Version": "1.2.1",
+            "ModId": "glassroof",
+            "Side": "server",
+            "Description": "adds glass roofs",
+            "url_mod": "https://mods.vintagestory.at/show/mod/26042",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/glassroof1.2.1_e3bf92263f3abd989d3b472aa1f28b55.zip?dl=glassroof1.2.1.zip"
+        },
+        {
+            "Name": "Hanging Oil Lamps",
+            "Version": "1.0.5",
+            "ModId": "hangingoillamps",
+            "Side": "both",
+            "Description": "Oil lamps on walls and ceilings hang from wires.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/3008",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/hangingoillamps_1.0._57aa46325554ddcfabff6788af76242d.zip?dl=hangingoillamps_1.0.5.zip"
+        },
+        {
+            "Name": "Hydrate Or Diedrate",
+            "Version": "2.3.7",
+            "ModId": "hydrateordiedrate",
+            "Side": "both",
+            "Description": "Adds a thirst and hot weather mechanic to the game.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/13245",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/hydrateordiedrate_2._fcca0690ceb63a84133ed7cf66ce3231.zip?dl=hydrateordiedrate_2.3.7.zip"
+        },
+        {
+            "Name": "Jaunt: Extended Riding System",
+            "Version": "2.2.0",
+            "ModId": "jaunt",
+            "Side": "both",
+            "Description": "Library providing an extended rideable system with additional control patterns and stamina",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25170",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/jaunt_2.2.0_02341f4b670a7e4ae9b23735a0425b14.zip?dl=jaunt_2.2.0.zip"
+        },
+        {
+            "Name": "JSON Patches lib",
+            "Version": "1.3.1",
+            "ModId": "jsonpatcheslib",
+            "Side": "both",
+            "Description": "Implements more convenient syntax and more functionality for patching JSON assets.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/41772",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/jsonpatcheslib_1.3.1_41b69980c445747a0ce4f4850e9c7d89.zip?dl=jsonpatcheslib_1.3.1.zip"
+        },
+        {
+            "Name": "Juicy Ores",
+            "Version": "1.0.2",
+            "ModId": "juicyores",
+            "Side": "both",
+            "Description": "Makes ores much more visible",
+            "url_mod": "https://mods.vintagestory.at/show/mod/2602",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/JuicyOres-v1.0.2_1fb40821fbf3509a6bce5f33818d25cc.zip?dl=JuicyOres-v1.0.2.zip"
+        },
+        {
+            "Name": "Katana Mod",
+            "Version": "1.1.0",
+            "ModId": "katansmod",
+            "Side": "both",
+            "Description": "This mod adds a katana! And now compatible with CO",
+            "url_mod": "https://mods.vintagestory.at/show/mod/24303",
+            "installed_download_url": null
+        },
+        {
+            "Name": "kevinsfurniture",
+            "Version": "1.8.1",
+            "ModId": "kevinsfurniture",
+            "Side": "both",
+            "Description": "Adds in furniture that has player interaction/functionality",
+            "url_mod": "https://mods.vintagestory.at/show/mod/12269",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/kevinsfurniture_1.8._cef37e6781dfbc1322b4a22f410894d2.zip?dl=kevinsfurniture_1.8.1.zip"
+        },
+        {
+            "Name": "Knapster",
+            "Version": "3.0.2",
+            "ModId": "knapster",
+            "Side": "both",
+            "Description": "Easier crafting and gathering, for those with low manual dexterity.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/4046",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/Knapster_v3.0.2_4426dbc3e8be0be2c183e60f0f99fe11.zip?dl=Knapster_v3.0.2.zip"
+        },
+        {
+            "Name": "Kobold Player Redux",
+            "Version": "1.3.14",
+            "ModId": "koboldrdx",
+            "Side": "both",
+            "Description": "Stinky lizards, now in 1.21.X",
+            "url_mod": "https://mods.vintagestory.at/show/mod/28889",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/koboldplayerrdx_1.3._deb5a68366436a98932702db40ad50cf.zip?dl=koboldplayerrdx_1.3.14.zip"
+        },
+        {
+            "Name": "KRPGEnchantment",
+            "Version": "1.2.24",
+            "ModId": "krpgenchantment",
+            "Side": "both",
+            "Description": "Adds magical enchantments to VS!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/12831",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/krpgenchantment_1.2._2908d3f354ae417f71357acc23e10499.zip?dl=krpgenchantment_1.2.24.zip"
+        },
+        {
+            "Name": "Lathe Mod",
+            "Version": "1.0.3",
+            "ModId": "lathemod",
+            "Side": "both",
+            "Description": "Adds a lathe and various recipes for it. ",
+            "url_mod": "https://mods.vintagestory.at/show/mod/29116",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/lathemod_1.0.3_de2d5b3a71ce939178287879f045bd5e.zip?dl=lathemod_1.0.3.zip"
+        },
+        {
+            "Name": "Lavoisier",
+            "Version": "1.3.3",
+            "ModId": "lavoisier",
+            "Side": "both",
+            "Description": "Adds a new crafting system based on Lavoisier-era chemistry.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/5296",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/lavoisier_1.3.3_ae1ebf28c9d3779a55f557bf182985ee.zip?dl=lavoisier_1.3.3.zip"
+        },
+        {
+            "Name": "Lizardfolk Playermodel",
+            "Version": "1.1.3",
+            "ModId": "lizardfolkpm",
+            "Side": "both",
+            "Description": "Scalie player model, plus some extra.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25648",
+            "installed_download_url": null
+        },
+        {
+            "Name": "Lupine Race",
+            "Version": "0.1.10",
+            "ModId": "lupines",
+            "Side": "both",
+            "Description": "This mods adds Lupine race.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/33850",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/lupines_0.1.10_c58e02ab9712626d04316d2dfd0e0900.zip?dl=lupines_0.1.10.zip"
+        },
+        {
+            "Name": "Crossbows",
+            "Version": "1.8.2",
+            "ModId": "maltiezcrossbows",
+            "Side": "both",
+            "Description": "Medieval crossbows",
+            "url_mod": "https://mods.vintagestory.at/show/mod/8613",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/maltiezcrossbows_1.8_70ec874f31ecbc2f55e63d6e1a736e45.zip?dl=maltiezcrossbows_1.8.2.zip"
+        },
+        {
+            "Name": "Firearms",
+            "Version": "1.8.1",
+            "ModId": "maltiezfirearms",
+            "Side": "both",
+            "Description": "Black powder firearms",
+            "url_mod": "https://mods.vintagestory.at/show/mod/7497",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/maltiezfirearms_1.8._77c49b6f8a3f83f2781e929f58a37a79.zip?dl=maltiezfirearms_1.8.1.zip"
+        },
+        {
+            "Name": "Bookkeeper",
+            "Version": "1.2.0",
+            "ModId": "manifest",
+            "Side": "both",
+            "Description": "A storage cataloging system for tracking items across nearby containers. Place a Bookkeeper's Lectern on a proper foundation, then interact to browse everything stored in chests, vessels, and crates within range. Click any item to highlight its container locations in the world.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/43155",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/ManifestMod_dba3ab79fe1d586836163a22fb716acf.zip?dl=ManifestMod.zip"
+        },
+        {
+            "Name": "Extra Firearms",
+            "Version": "0.9.0",
+            "ModId": "mannyextrafirearms",
+            "Side": "both",
+            "Description": "Extra firearms for Maltiez's Firearms mod",
+            "url_mod": "https://mods.vintagestory.at/show/mod/33439",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/extrafirearms_0.9.0_7c5f5ab791d4c8aed13c8d3b4383fcf7.zip?dl=extrafirearms_0.9.0.zip"
+        },
+        {
+            "Name": "Manual Quenching",
+            "Version": "1.0.10",
+            "ModId": "manualquenching",
+            "Side": "both",
+            "Description": "Quenching hot metal without the need to drop it",
+            "url_mod": "https://mods.vintagestory.at/show/mod/16075",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/ManualQuenching_1.0._5b034031910cacb46227b1e3b0718bb1.zip?dl=ManualQuenching_1.0.10.zip"
+        },
+        {
+            "Name": "Mechanical Block Retention",
+            "Version": "1.0.0",
+            "ModId": "mbr",
+            "Side": "both",
+            "Description": "Makes chutes and axles solid for room detection",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25675",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/MechanicalBlockReten_10352d5392cf6c6cd8daa57c8774d4a4.zip?dl=MechanicalBlockRetention-1.0.0.zip"
+        },
+        {
+            "Name": "Medieval Expansion Patch",
+            "Version": "1.3.4",
+            "ModId": "medievalexpansionpatch",
+            "Side": "both",
+            "Description": "Medieval Expansion -Patched for 1.21.*",
+            "url_mod": "https://mods.vintagestory.at/show/mod/18271",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/medievalexpansionpat_6be6d140661f9f308ac9c468f5e49f34.zip?dl=medievalexpansionpatch-1.3.4.zip"
+        },
+        {
+            "Name": "Millwright",
+            "Version": "1.3.1",
+            "ModId": "millwright",
+            "Side": "both",
+            "Description": "Building better windmills since 1386.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/7016",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/millwright_1.3.1_a7b27f021b528a5bd46eae303b31ee30.zip?dl=millwright_1.3.1.zip"
+        },
+        {
+            "Name": "Millwright VAWT addon",
+            "Version": "1.0.3",
+            "ModId": "millwrightvawtaddon",
+            "Side": "both",
+            "Description": "Adds more Vertical Axis Wind Turbine variants to millwright",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25085",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/millwrightvawtaddon__b37e1a314670139e4c987fc0ec51820b.zip?dl=millwrightvawtaddon_1.0.3.zip"
+        },
+        {
+            "Name": "Millwright x Wool & More Compat",
+            "Version": "1.1.1",
+            "ModId": "millwrightxwoolcompat",
+            "Side": "both",
+            "Description": "Make Millwright's windmill sails out of wool.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/35035",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/millwright_x_wool_co_dfe1ed01834b447a7854720af797a10f.zip?dl=millwright_x_wool_compat_v1.1.1.zip"
+        },
+        {
+            "Name": "More Arrows",
+            "Version": "1.2.1",
+            "ModId": "morearrows",
+            "Side": "both",
+            "Description": "Add more arrows for Combat Overhaul",
+            "url_mod": "https://mods.vintagestory.at/show/mod/22327",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/morearrows_1.2.1_19e60fa4b897da42c3be374a18b108dd.zip?dl=morearrows_1.2.1.zip"
+        },
+        {
+            "Name": "More Blue Clay",
+            "Version": "1.0.2",
+            "ModId": "moreblueclay",
+            "Side": "server",
+            "Description": "Increases the chance for blue clay deposits to occur.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/20343",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/MoreBlueClay_1.0.2_3f0ed2b7aad3c156fb2c134952b38d97.zip?dl=MoreBlueClay_1.0.2.zip"
+        },
+        {
+            "Name": "More Piles",
+            "Version": "2.2.0",
+            "ModId": "morepiles",
+            "Side": "both",
+            "Description": null,
+            "url_mod": "https://mods.vintagestory.at/show/mod/941",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/MorePiles-v2.2.0_44e305b73756e5e02aa48de9645ca727.zip?dl=MorePiles-v2.2.0.zip"
+        },
+        {
+            "Name": "MountCameraFix",
+            "Version": "0.2.0",
+            "ModId": "mountcamerafix",
+            "Side": "both",
+            "Description": "Fixes mount camera resets",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25755",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/mountcamerafix-0.2.0_6395708b80451549b082990e5f9d3fb9.zip?dl=mountcamerafix-0.2.0.zip"
+        },
+        {
+            "Name": "Natural Fertilizer",
+            "Version": "1.3.0",
+            "ModId": "naturalfertilizer",
+            "Side": "both",
+            "Description": "Adds natural fertilizer created from animal droppings",
+            "url_mod": "https://mods.vintagestory.at/show/mod/32000",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/naturalfertilizer-v1_059ac8dd0ceef5ca84ab4307ac24ff57.zip?dl=naturalfertilizer-v1.21.4-1.3.0.zip"
+        },
+        {
+            "Name": "Notice Board",
+            "Version": "1.2.3",
+            "ModId": "noticeboard",
+            "Side": "both",
+            "Description": "Notice board where you can post and read players notices.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/14501",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/NoticeBoard_1.2.3_c5bb57c437b3dd14d2bc756b9eb931f5.zip?dl=NoticeBoard_1.2.3.zip"
+        },
+        {
+            "Name": "OakySodRoof",
+            "Version": "1.0.0",
+            "ModId": "oakysodroof",
+            "Side": "client",
+            "Description": "",
+            "url_mod": "https://mods.vintagestory.at/show/mod/17389",
+            "installed_download_url": null
+        },
+        {
+            "Name": "Oils!",
+            "Version": "1.2.5",
+            "ModId": "oilspatched",
+            "Side": "both",
+            "Description": "Adds oils, finishes, waxes, and soaps, plus their uses",
+            "url_mod": "https://mods.vintagestory.at/show/mod/30654",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/oils-v1.2.5_3fca3acf8234ccc5c1f294f38950b500.zip?dl=oils-v1.2.5.zip"
+        },
+        {
+            "Name": "OneStick (Tree Felling Fix)",
+            "Version": "1.0.1",
+            "ModId": "onestick",
+            "Side": "both",
+            "Description": "Currently just fixes what appears to be a bug in the vanilla axe code.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/3810",
+            "installed_download_url": null
+        },
+        {
+            "Name": "Opdoorpack",
+            "Version": "0.0.1",
+            "ModId": "opdoorpack",
+            "Side": "both",
+            "Description": "Selection of best door mods",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25491",
+            "installed_download_url": null
+        },
+        {
+            "Name": "Ore Vein Traces",
+            "Version": "1.2.0",
+            "ModId": "oreveintracers",
+            "Side": "both",
+            "Description": "Adds traces while mining ore to indicate where hidden ore blocks are",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25658",
+            "installed_download_url": null
+        },
+        {
+            "Name": "Overhaul Library",
+            "Version": "1.21.0",
+            "ModId": "overhaullib",
+            "Side": "both",
+            "Description": "",
+            "url_mod": "https://mods.vintagestory.at/show/mod/22381",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/overhaullib_1.21.0_baa033b292d1d35f910b6c5d756ce998.zip?dl=overhaullib_1.21.0.zip"
+        },
+        {
+            "Name": "Pet AI",
+            "Version": "4.0.3",
+            "ModId": "petai",
+            "Side": "both",
+            "Description": "Mod that focuses on implementing various new AI behaviours and tasks centered around taming.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/1618",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/petai_v4.0.3_f3ab39dc578213621753fe7f88f242e5.zip?dl=petai_v4.0.3.zip"
+        },
+        {
+            "Name": "PipeLeaf",
+            "Version": "2.5.1",
+            "ModId": "pipeleaf",
+            "Side": "both",
+            "Description": "A mod to add smoking pipe items and effect to the game.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/8322",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/pipeleaf_2.5.1_d685b1cd34e8c543cd4d4da97157f8c1.zip?dl=pipeleaf_2.5.1.zip"
+        },
+        {
+            "Name": "Player Model Library",
+            "Version": "1.10.11",
+            "ModId": "playermodellib",
+            "Side": "both",
+            "Description": "",
+            "url_mod": "https://mods.vintagestory.at/show/mod/23112",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/playermodellib_1.10._5aa70f485cbcca58fe2fa3a68ee6702b.zip?dl=playermodellib_1.10.11.zip"
+        },
+        {
+            "Name": "Posts and Beams",
+            "Version": "1.5.0",
+            "ModId": "postsandbeams",
+            "Side": "both",
+            "Description": "Adds wood beams and posts, used for supporting unstable rock.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/5018",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/postsandbeams_1.5.0_b86b80e2d2c1587aad0386328571c73e.zip?dl=postsandbeams_1.5.0.zip"
+        },
+        {
+            "Name": "Primitive Stick Window",
+            "Version": "1.0.0",
+            "ModId": "primitivestickwindow",
+            "Side": "both",
+            "Description": "Adds a new 'window' block made of sticks for the early game.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25293",
+            "installed_download_url": null
+        },
+        {
+            "Name": "Primitive Survival",
+            "Version": "4.0.3",
+            "ModId": "primitivesurvival",
+            "Side": "both",
+            "Description": "Traps, fishing, and a whole lot more (ft. Siddly, BluryFace, CaptainOats, JapanHasRice, and Brady_The)",
+            "url_mod": "https://mods.vintagestory.at/show/mod/1238",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/primitivesurvival_4._10894a46ff51b9ef9865998cbf9d6c64.zip?dl=primitivesurvival_4.0.3.zip"
+        },
+        {
+            "Name": "ProspectTogether",
+            "Version": "2.1.2",
+            "ModId": "prospecttogether",
+            "Side": "both",
+            "Description": "Stores and displays prospecting data on the map and allows sharing data between players. Based on ProspectoInfo by P3t3rix.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/6932",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/ProspectTogether-2.1_844227b885b8b4b327f927dc3578d877.zip?dl=ProspectTogether-2.1.2.zip"
+        },
+        {
+            "Name": "PurposefulStorage",
+            "Version": "1.5.1",
+            "ModId": "purposefulstorage",
+            "Side": "both",
+            "Description": "Adds a variety of storage blocks designed for both aesthetic appeal and functional item organization.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25347",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/purposefulstorage_1._0f60164a6c247dd1ce360f6f5087174e.zip?dl=purposefulstorage_1.5.1.zip"
+        },
+        {
+            "Name": "Quivers And Sheaths",
+            "Version": "0.8.7",
+            "ModId": "quiversandsheaths",
+            "Side": "both",
+            "Description": "",
+            "url_mod": "https://mods.vintagestory.at/show/mod/27685",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/quiversandsheaths_0._55a145e60aa5563ae76cb7eab37b5686.zip?dl=quiversandsheaths_0.8.7.zip"
+        },
+        {
+            "Name": "RackablePlates",
+            "Version": "1.0.0",
+            "ModId": "rackableplates",
+            "Side": "both",
+            "Description": "Place metal plates on a vertical rack",
+            "url_mod": "https://mods.vintagestory.at/show/mod/21685",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/rackableplates_1.0.0_a95d7b429193e31db65bc55c5f861290.zip?dl=rackableplates_1.0.0.zip"
+        },
+        {
+            "Name": "RiverGen",
+            "Version": "1.0.1",
+            "ModId": "rivergen",
+            "Side": "server",
+            "Description": "Standalone version of rivers.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/16453",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/RiverGen_v1.0.1_355f5561c74f9231b8fc5f3376d6a9b3.zip?dl=RiverGen_v1.0.1.zip"
+        },
+        {
+            "Name": "Room Tools",
+            "Version": "1.4.0",
+            "ModId": "roomtools",
+            "Side": "both",
+            "Description": "Enables players to toggle the room debug overlay",
+            "url_mod": "https://mods.vintagestory.at/show/mod/23868",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/RoomTools_v1.4.0_55edc0ef1ce9f16fc6840fe6ada6ae59.zip?dl=RoomTools_v1.4.0.zip"
+        },
+        {
+            "Name": "RP Voice Chat",
+            "Version": "2.4.4",
+            "ModId": "rpvoicechat",
+            "Side": "both",
+            "Description": "A mod that adds in game voice proximity chat! Also bunch of in-game communication tools!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/7177",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/rpvoicechat_2.4.4_996aa09af11f0579e43ed5fec3853fe3.zip?dl=rpvoicechat_2.4.4.zip"
+        },
+        {
+            "Name": "Rust & Railroads Reborn",
+            "Version": "2.1.1",
+            "ModId": "rustandrailroads",
+            "Side": "both",
+            "Description": "Rust & Railroads reborn",
+            "url_mod": "https://mods.vintagestory.at/show/mod/3484",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/rustandrailroads2.1._c4b13fe901d928c25b7ac8948be7ee28.zip?dl=rustandrailroads2.1.1.zip"
+        },
+        {
+            "Name": "Rustbound Magic",
+            "Version": "3.1.19",
+            "ModId": "rustboundmagic",
+            "Side": "both",
+            "Description": "Adds magic to Vintage Story.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/6716",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/rustboundmagic_3.1.1_b7572126c7e4cb6d0424b75b63ffb9e9.zip?dl=rustboundmagic_3.1.19.zip"
+        },
+        {
+            "Name": "Ruststones",
+            "Version": "1.2.3",
+            "ModId": "ruststones",
+            "Side": "both",
+            "Description": "Adds various 'ruststones' to VS.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/3385",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/ruststones_1.2.3_1698842b12232c5b0220cc39bd737809.zip?dl=ruststones_1.2.3.zip"
+        },
+        {
+            "Name": "Scaffolding",
+            "Version": "1.2.6",
+            "ModId": "scaffolding",
+            "Side": "both",
+            "Description": "Adds scaffolding to the game!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/27339",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/scaffolding_1.2.6_7be1f1d5218d69c51690e1d772ad6e4e.zip?dl=scaffolding_1.2.6.zip"
+        },
+        {
+            "Name": "Scrolled",
+            "Version": "1.1.6",
+            "ModId": "scrolled",
+            "Side": "both",
+            "Description": "A companion mod to allow the rolling up of scroll items in mods like Better Ruins so they can be stored on racks.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/40271",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/scrolled%2B1.1.6_dba3dc9dfa1f45bf2867ae193675749d.zip?dl=scrolled%201.1.6.zip"
+        },
+        {
+            "Name": "ShearLib",
+            "Version": "1.2.0",
+            "ModId": "shearlib",
+            "Side": "both",
+            "Description": "Harvest items from living animals",
+            "url_mod": "https://mods.vintagestory.at/show/mod/14656",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/shearlib-1.2.0_8b7fde80fdcd7049394cfc211d2bdecf.zip?dl=shearlib-1.2.0.zip"
+        },
+        {
+            "Name": "Shelf Obsessed",
+            "Version": "1.9.5",
+            "ModId": "shelfobsessed",
+            "Side": "both",
+            "Description": "When in doubt, put it on the shelf!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25512",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/shelfobsessed_v1.9.5_1cec6a695ad66f6bf4f0081337446ff3.zip?dl=shelfobsessed_v1.9.5.zip"
+        },
+        {
+            "Name": "signals",
+            "Version": "0.2.7",
+            "ModId": "signals",
+            "Side": "both",
+            "Description": "Wires, triodes and more.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/3876",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/signals_0.2.7_51c76ac18c537f85d4cb55fbc744da89.zip?dl=signals_0.2.7.zip"
+        },
+        {
+            "Name": "Signals Link",
+            "Version": "0.1.6",
+            "ModId": "signalslink",
+            "Side": "both",
+            "Description": "Extends Signals mod with sensors and control elements for interacting with other mods and vanilla blocks.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/34845",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/SignalsLink.0.1.6_688ae1ab43d8f17bc46ca88c0fac0251.zip?dl=SignalsLink.0.1.6.zip"
+        },
+        {
+            "Name": "Signals Link EP",
+            "Version": "0.1.3",
+            "ModId": "signalslinkep",
+            "Side": "both",
+            "Description": "Extends Signals mod with control elements for interacting with the Electrical Progressive mod.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/34848",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/SignalsLink.EP.0.1.3_8433ffe6def20bab482b7ebb4aeb8274.zip?dl=SignalsLink.EP.0.1.3.zip"
+        },
+        {
+            "Name": "Simple Footsteps Redux",
+            "Version": "1.0.5",
+            "ModId": "simplefootstepsredux",
+            "Side": "both",
+            "Description": "Will play footstep sounds for entities.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/13073",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/SimpleFootStepsRedux_309a0938763dccf11a1ea7c02b310238.zip?dl=SimpleFootStepsRedux-1.0.5.zip"
+        },
+        {
+            "Name": "SturdyLeatherArmor",
+            "Version": "0.1.1",
+            "ModId": "sletharm",
+            "Side": "both",
+            "Description": "Armor made from sturdy leather, what else could you want?",
+            "url_mod": "https://mods.vintagestory.at/show/mod/21167",
+            "installed_download_url": null
+        },
+        {
+            "Name": "SmithingPlus",
+            "Version": "1.8.4",
+            "ModId": "smithingplus",
+            "Side": "both",
+            "Description": "Metal tool repair, smithing tweaks and quality of life improvements.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/15312",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/smithingplus_1.8.4_0e184024c74f95c1b8ada2e39a3b2b0d.zip?dl=smithingplus_1.8.4.zip"
+        },
+        {
+            "Name": "Snow Caps",
+            "Version": "0.0.0",
+            "ModId": "snowcaps",
+            "Side": "both",
+            "Description": "Accompanying mod for Terra Prety which replaces one ice blocklayer with snow to eliminate peculiar glaze of ice on mountain peaks and other regions.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/22820",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/SnowCaps_0.0.0_b7bdb85247a8aba5c725a224dd898edc.zip?dl=SnowCaps_0.0.0.zip"
+        },
+        {
+            "Name": "Sortable Storage",
+            "Version": "2.4.4",
+            "ModId": "sortablestorage",
+            "Side": "both",
+            "Description": "Adds a sortable variant of vanilla chests, labeled chests, trunks, storage vessels, and baskets",
+            "url_mod": "https://mods.vintagestory.at/show/mod/2966",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/sortablestorage_2.4._1634bb04ed1c7007bc52dac532113c6b.zip?dl=sortablestorage_2.4.4.zip"
+        },
+        {
+            "Name": "Spawn Highlight - Custom",
+            "Version": "1.1.2",
+            "ModId": "spawnhighlightcustom",
+            "Side": "client",
+            "Description": "Client-side highlight of hostile mob spawn locations",
+            "url_mod": "https://mods.vintagestory.at/show/mod/32420",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/spawnhighlight_1.1.2_1e974e61be95ba67678c0fd910201db0.zip?dl=spawnhighlight_1.1.2.zip"
+        },
+        {
+            "Name": "Immersive Fibercraft",
+            "Version": "1.1.61",
+            "ModId": "spinningwheel",
+            "Side": "both",
+            "Description": "Adds immersive crafting mechanics for spinning and weaving.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/34327",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/spinningwheel_1.1.61_f63a9130366624f2a02416a4d25ee39e.zip?dl=spinningwheel_1.1.61.zip"
+        },
+        {
+            "Name": "SteamAndPower",
+            "Version": "1.7.2",
+            "ModId": "steamandpower",
+            "Side": "both",
+            "Description": "Add steam age content!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/11518",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/steamandpower_1.7.2_25d29a1d57139b92a22bdbc07926e8a3.zip?dl=steamandpower_1.7.2.zip"
+        },
+        {
+            "Name": "Stone Bake Oven",
+            "Version": "1.2.0",
+            "ModId": "stonebakeoven",
+            "Side": "both",
+            "Description": "Creates a usable large stone oven for baking.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/6038",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/stonebakeoven_1.2.0_d0185ecf7e391798e744b8ec982b20e4.zip?dl=stonebakeoven_1.2.0.zip"
+        },
+        {
+            "Name": "Stone Quarry",
+            "Version": "3.5.1",
+            "ModId": "stonequarry",
+            "Side": "both",
+            "Description": null,
+            "url_mod": "https://mods.vintagestory.at/show/mod/1592",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/StoneQuarry_VS1.21.1_2633f5fda94e7aedfb948c029061825d.zip?dl=StoneQuarry_VS1.21.1_net8_v3.5.1.zip"
+        },
+        {
+            "Name": "Stone Railings",
+            "Version": "1.4.0",
+            "ModId": "stonerailings",
+            "Side": "both",
+            "Description": "Stone railings, especially a sloped ones to use with staircases.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/4865",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/StoneRailings.1.4.0_e04355d4650d671d8f7d4eaf2f51a620.zip?dl=StoneRailings.1.4.0.zip"
+        },
+        {
+            "Name": "Storage Options",
+            "Version": "2.0.0",
+            "ModId": "storageoptions",
+            "Side": "both",
+            "Description": "Various containers for storing your items such as weapon rack, single shelf etc.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/8067",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/StorageOptions-v2.0._ef3b0662f97167b480b6d9b5cb1f1838.zip?dl=StorageOptions-v2.0.0.zip"
+        },
+        {
+            "Name": "Sustainable Bloomery",
+            "Version": "1.0.0",
+            "ModId": "sustainablebloomery",
+            "Side": "server",
+            "Description": "Increases the number of fire clay bricks you get from a Bloomery.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25158",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/SustainableBloomery-_69fdaf0a227267dcb7fa27f2508ecf07.zip?dl=SustainableBloomery-1.0.0.zip"
+        },
+        {
+            "Name": "Tabletop Games",
+            "Version": "3.0.5",
+            "ModId": "tabletopgames",
+            "Side": "both",
+            "Description": "A literal tabletop simulator to play real-world tabletop games or create your own",
+            "url_mod": "https://mods.vintagestory.at/show/mod/4342",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/TabletopGames-v3.0.5_b191f0f05a778391b6f087e7835751d5.zip?dl=TabletopGames-v3.0.5.zip"
+        },
+        {
+            "Name": "Tailor's Delight",
+            "Version": "2.1.2",
+            "ModId": "tailorsdelight",
+            "Side": "both",
+            "Description": "New tools for tailors: awls, needles, spindles & rulers. Craft and decorate with cloth, thread, leather and hide.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/8600",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/tailors_delight-2.1._8d1fd5e07b97972da075d1a04baf06c6.zip?dl=tailors_delight-2.1.2.zip"
+        },
+        {
+            "Name": "Tankards, Goblets and More!",
+            "Version": "1.3.5",
+            "ModId": "tankardsandgoblets",
+            "Side": "both",
+            "Description": "Drink in style! Adds a variety of tankards, goblets and bottles into Vintage Story.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/23091",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/TankardsandGoblets_v_f87f3545db85865485bbf8a80c723255.zip?dl=TankardsandGoblets_v1.3.5.zip"
+        },
+        {
+            "Name": "Temporal doctor",
+            "Version": "1.0.0",
+            "ModId": "temporaldoctor",
+            "Side": "both",
+            "Description": "Adds a temporal doctor outfit.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/37685",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/temporal-doctor_1.0._58438f26c9d4a859cd7943f9a64a8b76.zip?dl=temporal-doctor_1.0.0.zip"
+        },
+        {
+            "Name": "Terra Prety",
+            "Version": "7.9.0",
+            "ModId": "terraprety",
+            "Side": "server",
+            "Description": "A redesign of worldgen to feel more natural, beautiful and enjoyable to traverse.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/13620",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/TerraPrety_7.9.0_5981a88b6bab501bf1028f306e38019c.zip?dl=TerraPrety_7.9.0.zip"
+        },
+        {
+            "Name": "Th3Dungeon",
+            "Version": "0.4.5",
+            "ModId": "th3dungeon",
+            "Side": "both",
+            "Description": "A mod to bring procedural dungeon generation to Vintage Story",
+            "url_mod": "https://mods.vintagestory.at/show/mod/5215",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/th3dungeon_0.4.5_dc75718246b2c585c163dbae64bc05d4.zip?dl=th3dungeon_0.4.5.zip"
+        },
+        {
+            "Name": "Th3DungeonTopEntrance",
+            "Version": "0.4.2",
+            "ModId": "th3dungeontopentrance",
+            "Side": "server",
+            "Description": "A config mod to add to each dungeon a entrance visible at the surface.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/11360",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/Th3DungonTopEntrance_ece08a609025a0a1ac164ad8c0cb740c.zip?dl=Th3DungonTopEntrance_0.4.2.zip"
+        },
+        {
+            "Name": "Thievery",
+            "Version": "1.2.6",
+            "ModId": "thievery",
+            "Side": "both",
+            "Description": "Overhauls the vanilla block locking mechanic to use keys and adds lockpicking and locked ruins.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/17351",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/thievery_1.2.6_30494ab803f9f214a038410e7ab76328.zip?dl=thievery_1.2.6.zip"
+        },
+        {
+            "Name": "Toolsmith",
+            "Version": "1.2.14",
+            "ModId": "toolsmith",
+            "Side": "both",
+            "Description": "Upgrade your tools with proper handles and bindings for durability and other buffs! Plus, returning the tool head when it wears out since they should last much longer then they do in vanilla.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/22096",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/toolsmith_1.2.14_5d30fc8b9699596a6b30309e4c2b4827.zip?dl=toolsmith_1.2.14.zip"
+        },
+        {
+            "Name": "Teleportation Network Patched",
+            "Version": "1.14.9",
+            "ModId": "tpnetpatched",
+            "Side": "both",
+            "Description": "Adds surface teleport network",
+            "url_mod": "https://mods.vintagestory.at/show/mod/18587",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/TeleportationNetwork_6cfeafbf2af65a69422d339fa8d32bb5.zip?dl=TeleportationNetworkPatched_VS1.21.0_net8_v1.14.9.zip"
+        },
+        {
+            "Name": "TranslocatorRelocator",
+            "Version": "1.0.3",
+            "ModId": "translocatorrelocator",
+            "Side": "both",
+            "Description": "Move and link translocators at will.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/22557",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/translocatorrelocato_3a32f43979216ba54a23096c2b6175bf.zip?dl=translocatorrelocator_1.0.3.zip"
+        },
+        {
+            "Name": "VanillaMoreMolds",
+            "Version": "1.1.2",
+            "ModId": "vanillamoremolds",
+            "Side": "both",
+            "Description": "Do you want more diverse molds while staying true to the spirit and mechanics of the game? This mod is for you!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/17286",
+            "installed_download_url": null
+        },
+        {
+            "Name": "Vanilla Pane Storage",
+            "Version": "1.5.45",
+            "ModId": "vanillapanestorage",
+            "Side": "both",
+            "Description": "Adds Versions of Vanilla Panes with Storage",
+            "url_mod": "https://mods.vintagestory.at/show/mod/37522",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/VanillaPaneStorage_1_50e2025b5d265080fdfb40a161e26960.zip?dl=VanillaPaneStorage_1.5.45.zip"
+        },
+        {
+            "Name": "Vanilla Varnished Planks",
+            "Version": "1.0.4",
+            "ModId": "vanillavarnished",
+            "Side": "both",
+            "Description": "Adds several wood types based on the missing wood used on fine furniture and gaps in the vanilla palette.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/33622",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/vanillavarnished-1.0_5126de39420c705bb99808928bce1ca0.zip?dl=vanillavarnished-1.0.4.zip"
+        },
+        {
+            "Name": "Vint Eng x Elec Prog",
+            "Version": "2.3.4",
+            "ModId": "veep",
+            "Side": "both",
+            "Description": "Adds a converter between Electrical Progressive Systems and Vintage Engineering Systems",
+            "url_mod": "https://mods.vintagestory.at/show/mod/25300",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/veep_2.3.4_d89bd3c2d48737cd7291eb1bf2872e87.zip?dl=veep_2.3.4.zip"
+        },
+        {
+            "Name": "Vinconomy",
+            "Version": "5.2.1",
+            "ModId": "vinconomy",
+            "Side": "both",
+            "Description": "An Economy Mod allowing players to establish their own shops and sell goods to other players",
+            "url_mod": "https://mods.vintagestory.at/show/mod/8379",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/vinconomy_5.2.1_a46ccae64e2adadbaba80618133783bc.zip?dl=vinconomy_5.2.1.zip"
+        },
+        {
+            "Name": "Vintage Engineering",
+            "Version": "0.5.3",
+            "ModId": "vintageengineering",
+            "Side": "both",
+            "Description": "Extending End-Game content with machines and electricity. Includes an API to enable other modders to use the power system.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/11002",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/VintageEngineering-0_d116bd723fca4333027c43fd33bc0d9e.zip?dl=VintageEngineering-0.5.3.zip"
+        },
+        {
+            "Name": "VS Roofing Mod",
+            "Version": "1.4.9",
+            "ModId": "vsroofing",
+            "Side": "both",
+            "Description": "Gridless roof crafting/building system with dynamic slopes and corners.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/30143",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/vsroofing_1.4.9_a38f534481619cdc24d942b13464bf0a.zip?dl=vsroofing_1.4.9.zip"
+        },
+        {
+            "Name": "Adventurer's Walking Stick",
+            "Version": "2.0.0",
+            "ModId": "walkingstick",
+            "Side": "both",
+            "Description": "Adds various walking sticks that provide benefits to walking speed and hunger rate.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/34545",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/adventurers-walking-_7211cebd8e24ecdafe7b93d214df114e.zip?dl=adventurers-walking-stick_2.0.0.zip"
+        },
+        {
+            "Name": "Weather the Storm",
+            "Version": "1.1.0",
+            "ModId": "weatherthestorm",
+            "Side": "both",
+            "Description": "Storms are meant to be weathered, not fought.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/11661",
+            "installed_download_url": null
+        },
+        {
+            "Name": "Wild Farming Revival",
+            "Version": "1.4.2",
+            "ModId": "wildfarmingrevival",
+            "Side": "both",
+            "Description": "Cultivate flowers, herbs, mushrooms, trees, and bushes.  And more!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/6102",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/wildfarmingrevival_1_7a424982780b99795b40972bd0a7629b.zip?dl=wildfarmingrevival_1.4.2.zip"
+        },
+        {
+            "Name": "Wind Chimes",
+            "Version": "1.4.1",
+            "ModId": "windchimes",
+            "Side": "both",
+            "Description": "Add decorative whind chimes",
+            "url_mod": "https://mods.vintagestory.at/show/mod/24373",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/windchimes-V1.21.4-1_4575e75888c0fee7aa99e29913c87ddc.zip?dl=windchimes-V1.21.4-1.4.1.zip"
+        },
+        {
+            "Name": "Window Storage",
+            "Version": "1.5.35",
+            "ModId": "windowstorage",
+            "Side": "both",
+            "Description": "Adds Windows with 7 Storage Slots",
+            "url_mod": "https://mods.vintagestory.at/show/mod/36670",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/WindowStorage_1.5.35_c1cd59833879d04b484b97508d770576.zip?dl=WindowStorage_1.5.35.zip"
+        },
+        {
+            "Name": "Wolf taming",
+            "Version": "4.1.4",
+            "ModId": "wolftaming",
+            "Side": "both",
+            "Description": "Mod that focuses on making wolves tameable and usable by the player.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/1520",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/wolftaming_v4.1.4_pe_7696c5ecc46ab728b36737d7b84e8511.zip?dl=wolftaming_v4.1.4_petai_v4.0._.zip"
+        },
+        {
+            "Name": "woodenfortifications",
+            "Version": "2.0.10",
+            "ModId": "woodenfortifications",
+            "Side": "both",
+            "Description": "Primitive defences for your home sweet home",
+            "url_mod": "https://mods.vintagestory.at/show/mod/7017",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/woodenfortifications_d4f38b0ef67afc3138335f3cb23a41e4.zip?dl=woodenfortifications_2.0.10.zip"
+        },
+        {
+            "Name": "slidingwoodenshutters",
+            "Version": "1.2.31",
+            "ModId": "woodenshuttersandmore",
+            "Side": "both",
+            "Description": "Add multiple types of shutters to VS!",
+            "url_mod": "https://mods.vintagestory.at/show/mod/26493",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/woodenshuttersandmor_7bf15aa05e058197b6ee6183e06c9329.zip?dl=woodenshuttersandmore_1.2.31.zip"
+        },
+        {
+            "Name": "Wool & More",
+            "Version": "1.8.3",
+            "ModId": "wool",
+            "Side": "both",
+            "Description": "Harvest, process, trade and craft animal hair, fleece and wool.",
+            "url_mod": "https://mods.vintagestory.at/show/mod/14220",
+            "installed_download_url": "https://moddbcdn.vintagestory.at/wool-1.8.3_8fad3daa2a540f26859107181e479f57.zip?dl=wool-1.8.3.zip"
+        }
+    ]
+}

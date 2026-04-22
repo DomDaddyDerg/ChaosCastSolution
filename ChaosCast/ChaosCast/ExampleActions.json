@@ -1,0 +1,157 @@
+{
+  "_comment": "ExampleActions.json — Starter examples for the ChaosCast action system.",
+  "_note": "Copy entries from this file into ActionDefinitions.json to use them. See DOCS-ACTION-FRAMEWORK.md for full pipeline docs and DOCS-EFFECT-TYPES-REFERENCE.md for all effect types.",
+
+  "Actions": {
+
+    "example_simple": {
+      "_comment": "EXAMPLE 1: Single-effect action — simplest possible action. Heals the target and plays a sound.",
+      "ActionId": "example_simple",
+      "DisplayName": "Example Simple Heal",
+      "Category": "light",
+      "Karma": 1,
+      "Cooldown": 10,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ModifyHealth",
+          "Parameters": { "amount": 5, "mode": "add" }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": { "message": "💚 {viewer} gave {target} a small heal!" }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": false
+    },
+
+    "example_multi_effect": {
+      "_comment": "EXAMPLE 2: Multi-effect chain — executes effects sequentially. Poison + message + particles + sound all in one action.",
+      "ActionId": "example_multi_effect",
+      "DisplayName": "Example Venom Strike",
+      "Category": "dark",
+      "Karma": -2,
+      "Cooldown": 15,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "DamagePlayer",
+          "Parameters": { "amount": 3, "damageType": "Poison" }
+        },
+        {
+          "Type": "ModifySpeed",
+          "Parameters": { "multiplier": 0.5, "duration": 10 }
+        },
+        {
+          "Type": "SpawnParticles",
+          "Parameters": { "particleType": "Poison", "atPlayer": true }
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": { "sound": "hurt", "atPlayer": true }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": { "message": "☠️ {viewer} hit {target} with venom! They're poisoned and slowed!" }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": false
+    },
+
+    "example_conditional": {
+      "_comment": "EXAMPLE 3: ConditionalEffect — heals at full strength if target is low HP; does a minor heal otherwise. Demonstrates trueEffect / falseEffect branching.",
+      "ActionId": "example_conditional",
+      "DisplayName": "Example Mercy Heal",
+      "Category": "light",
+      "Karma": 2,
+      "Cooldown": 20,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "ConditionalEffect",
+          "Parameters": {
+            "condition": "health_below",
+            "threshold": 5,
+            "trueEffect": {
+              "Type": "ModifyHealth",
+              "Parameters": { "amount": 15, "mode": "add" }
+            },
+            "falseEffect": {
+              "Type": "ModifyHealth",
+              "Parameters": { "amount": 3, "mode": "add" }
+            }
+          }
+        },
+        {
+          "Type": "SendChatMessage",
+          "Parameters": { "message": "🏥 {viewer} cast Mercy Heal on {target}!" }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": false
+    },
+
+    "example_random_loot": {
+      "_comment": "EXAMPLE 4: SpawnItemEntityRandom — drops a random item from a pool. Chat gets to gamble what {target} receives.",
+      "ActionId": "example_random_loot",
+      "DisplayName": "Example Mystery Loot",
+      "Category": "neutral",
+      "Karma": 0,
+      "Cooldown": 30,
+      "Cost": 0,
+      "Effects": [
+        {
+          "Type": "SpawnItemEntityRandom",
+          "Parameters": {
+            "itemPool": [
+              "game:ingot-iron",
+              "game:ingot-copper",
+              "game:ingot-silver",
+              "game:ingot-gold",
+              "game:ingot-meteoriciron",
+              "game:stone-flint"
+            ],
+            "count": 2,
+            "radius": 3
+          }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": { "message": "🎲 {viewer} sent {target} a mystery loot drop!" }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": false
+    },
+
+    "example_extradata": {
+      "_comment": "EXAMPLE 5: ExtraData injection — the 'teleport' action pattern. x/y/z are left empty in JSON and filled at runtime by the Streamer.bot payload's ExtraData field. The payload must include: ExtraData: '{\"x\":512,\"y\":65,\"z\":-200}'",
+      "_note": "This pattern is already used by the live 'teleport' and 'give' actions in ActionDefinitions.json.",
+      "ActionId": "example_extradata",
+      "DisplayName": "Example Viewer Teleport",
+      "Category": "dark",
+      "Karma": -1,
+      "Cooldown": 60,
+      "Cost": 500,
+      "Effects": [
+        {
+          "Type": "TeleportPlayer",
+          "Parameters": {}
+        },
+        {
+          "Type": "PlaySound",
+          "Parameters": { "sound": "void", "atPlayer": true }
+        },
+        {
+          "Type": "BroadcastMessage",
+          "Parameters": { "message": "🌀 {viewer} teleported {target} to a viewer-chosen location!" }
+        }
+      ],
+      "RequiredMod": "",
+      "Enabled": false
+    }
+
+  }
+}
