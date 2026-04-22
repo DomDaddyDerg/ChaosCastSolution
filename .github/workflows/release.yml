@@ -23,7 +23,7 @@ on:
   workflow_dispatch:
 
 env:
-  VS_VERSION: '1.21.6'
+  VS_VERSION: '1.22.0'
   PROJECT_DIR: ChaosCast/ChaosCast
 
 jobs:
