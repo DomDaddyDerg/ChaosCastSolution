@@ -46,8 +46,10 @@ namespace ChaosCast
         private ActionRegistry actionRegistry;
         private EffectExecutor effectExecutor;
         private ImGuiDashboardData imguiDashboardData;
+#if VSIMGUI
         private ImGuiStreamerDashboard imguiDashboard;
         private ActionNodeEditor actionNodeEditor;
+#endif
         private TwitchEventSubClient twitchEventSubClient;
         private ConcurrentQueue<StreamerBotEventPacket> pendingPackets = new ConcurrentQueue<StreamerBotEventPacket>();
 
@@ -101,6 +103,7 @@ namespace ChaosCast
 
             // ImGui Streamer Dashboard (soft dependency on vsimgui)
             imguiDashboardData = new ImGuiDashboardData();
+#if VSIMGUI
             if (config.ImGuiDashboard.EnableImGuiDashboard)
             {
                 bool vsimguiDetected = api.ModLoader.IsModEnabled("vsimgui") || api.ModLoader.IsModEnabled("imgui");
@@ -150,6 +153,7 @@ namespace ChaosCast
                     Mod.Logger.Debug("[ChaosCast] Action Node Editor enabled in config but vsimgui not installed — skipped");
                 }
             }
+#endif
 
             clientChannel.SetMessageHandler<KarmaUpdatePacket>(OnClientReceivedKarmaUpdate);
             clientChannel.SetMessageHandler<EscalationUpdatePacket>(OnClientReceivedEscalationUpdate);
@@ -2359,8 +2363,10 @@ namespace ChaosCast
         {
             isListening = false;
 
+#if VSIMGUI
             imguiDashboard?.Shutdown();
             actionNodeEditor?.Shutdown();
+#endif
 
             if (httpListener != null)
             {
