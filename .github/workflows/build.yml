@@ -73,13 +73,13 @@ jobs:
         run: |
           VERSION=$(jq -r '.version' ${{ env.PROJECT_DIR }}/modinfo.json)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
-          echo "zip=${{ env.PROJECT_DIR }}/bin/Release/package/ChaosCast-${VERSION}-alpha.zip" >> $GITHUB_OUTPUT
+          echo "zip_name=ChaosCast-${VERSION}-alpha.zip" >> $GITHUB_OUTPUT
 
       - name: Upload build artifact
         if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
           name: ChaosCast-${{ steps.modinfo.outputs.version }}-alpha
-          path: ${{ steps.modinfo.outputs.zip }}
+          path: ${{ env.PROJECT_DIR }}/bin/Release/package/${{ steps.modinfo.outputs.zip_name }}
           retention-days: 14
           if-no-files-found: error
