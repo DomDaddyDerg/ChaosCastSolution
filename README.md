@@ -418,6 +418,12 @@ git push origin v0.1.0
 The release workflow fires automatically and publishes a GitHub Release with the zip attached.
 
 ---
+## Support
+
+- **Report bugs or request features:** [GitHub Issues](https://github.com/DomDaddyDerg/ChaosCastSolution/issues)
+- **Ask questions or get quick help:** [GitHub Discussions](https://github.com/DomDaddyDerg/ChaosCastSolution/discussions)
+- **See our FAQ/troubleshooting:** [SUPPORT.md](./SUPPORT.md)
+- **Auto-responses:** Issues will receive an immediate bot reply with helpful links.
 
 ## Troubleshooting
 
