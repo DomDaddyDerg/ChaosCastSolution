@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ChaosCastSolution FAQ
+    url: https://github.com/DomDaddyDerg/ChaosCastSolution#support
+    about: Frequently Asked Questions and troubleshooting.
+  - name: Discussions
+    url: https://github.com/DomDaddyDerg/ChaosCastSolution/discussions
+    about: Ask questions, share ideas, or get community support here.
