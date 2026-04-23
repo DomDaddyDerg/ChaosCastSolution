@@ -20,6 +20,7 @@
 - [In-Game Commands](#in-game-commands)
 - [Optional: ImGui Dashboard & Node Editor](#optional-imgui-dashboard--node-editor)
 - [Building from Source](#building-from-source)
+- [Building from Source](#Support)
 - [Troubleshooting](#troubleshooting)
 
 ---
