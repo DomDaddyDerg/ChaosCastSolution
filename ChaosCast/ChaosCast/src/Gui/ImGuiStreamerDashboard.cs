@@ -27,7 +27,9 @@ namespace ChaosCast.Gui
         private readonly ILogger logger;
 
         private bool isInitialized;
-        private bool windowOpen = true;
+        // Starts closed — the dashboard initializes on every world load (see TryInitialize), but should
+        // only actually appear when summoned via the F7 hotkey below, not pop up automatically every time.
+        private bool windowOpen = false;
 
         private ImGuiModSystem imguiModSystem;
 

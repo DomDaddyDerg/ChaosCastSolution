@@ -15,11 +15,12 @@
     <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
 
-  <!-- VSIMGUI always defined — DLLs are compile-time references only (Private=false, not shipped).
-       Runtime detection via api.ModLoader.IsModEnabled("vsimgui") handles whether the mod is actually installed. -->
+  <!-- VSIMGUI conditional compilation - used for ActionNodeEditor which still requires VSImGui -->
   <PropertyGroup>
     <DefineConstants>$(DefineConstants);VSIMGUI</DefineConstants>
   </PropertyGroup>
+
+  <!-- No GUI library conditional compilation constants needed - using ripls' Gui as soft dependency -->
 
   <ItemGroup>
     <Reference Include="VintagestoryAPI">
@@ -62,7 +63,16 @@
       <HintPath>$(VINTAGE_STORY)/Lib/Microsoft.Data.Sqlite.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <!-- vsimgui soft dependency — compile-time only, not shipped with mod -->
+    <Reference Include="OpenTK.Mathematics">
+      <HintPath>$(VINTAGE_STORY)/Lib/OpenTK.Mathematics.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- ripls' Gui soft dependency — compile-time only, not shipped with mod (used for Streamer Dashboard) -->
+    <Reference Include="Gui" Condition="Exists('Modlist\gui_3.1.0\Gui.dll')">
+      <HintPath>Modlist\gui_3.1.0\Gui.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- VSImGui soft dependency — compile-time only, not shipped with mod (used for ActionNodeEditor) -->
     <Reference Include="ImGuiNET">
       <HintPath>lib\vsimgui\ImGui.NET.dll</HintPath>
       <Private>False</Private>
@@ -95,6 +105,11 @@
       <Private>False</Private>
     </Reference>
     </ItemGroup>
+
+  <!-- Gui.dll is not in the repo. Nothing calls GuiStreamerDashboard yet, so builds without the DLL leave it out. -->
+  <ItemGroup Condition="!Exists('Modlist\gui_3.1.0\Gui.dll')">
+    <Compile Remove="src\Gui\GuiStreamerDashboard.cs" />
+  </ItemGroup>
 
   <ItemGroup>
     <Content Include="modinfo.json">
