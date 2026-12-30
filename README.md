@@ -2,7 +2,6 @@
 
 > **Twitch chaos integration for Vintage Story.** Let your chat trigger in-game mayhem — mob spawns, forge sabotage, weather, temporal rifts, bounties, karma, voting, escalating doom, and 50+ built-in actions.
 
-[![Build & Validate](https://github.com/DomDaddyDerg/ChaosCastSolution/actions/workflows/build.yml/badge.svg)](https://github.com/DomDaddyDerg/ChaosCastSolution/actions/workflows/build.yml)
 
 ---
 
