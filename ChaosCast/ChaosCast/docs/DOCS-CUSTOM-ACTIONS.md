@@ -8,7 +8,7 @@
 
 ## Overview
 
-The Custom Action Builder lets you define **composite actions** entirely in `StreamerBotConfig.json` — no C# code required. A single Streamer.bot command can trigger a sequence of built-in actions with delays, conditions, repeats, and per-step target overrides.
+The Custom Action Builder lets you define **composite actions** entirely in `ModConfig/ChaosCast/ChaosCastConfig.json` — no C# code required. A single Streamer.bot command can trigger a sequence of built-in actions with delays, conditions, repeats, and per-step target overrides.
 
 Hot-reloadable via `/cast reload`.
 
@@ -16,10 +16,10 @@ Hot-reloadable via `/cast reload`.
 
 ## JSON Schema Reference
 
-Custom actions live in the `"CustomActions"` dictionary at the root of `StreamerBotConfig.json`. The dictionary key is the **action ID** — the value you send from Streamer.bot.
+Custom actions live in the inner `"CustomActions"` dictionary, inside the `"CustomActions"` section of `ChaosCastConfig.json`. The dictionary key is the **action ID** — the value you send from Streamer.bot.
 
 ```json
-{
+"CustomActions": {
   "EnableCustomActions": true,
   "CustomActions": {
     "<actionId>": {
@@ -93,9 +93,21 @@ Conditions are simple expressions in the format `field operator value`.
 
 ---
 
+## Changing a Default Action
+
+Default actions such as `heal`, `feed` and `spawnwolf` are not defined here. They live in `ModConfig/ChaosCast/ActionDefinitions.json` on the server.
+
+1. Back up the file.
+2. Find the action by its ID and edit the `Parameters` of its effects. For example, `feed` restores the `amount` set on its `ModifySaturation` effect.
+3. Run `/cast reload` as an admin.
+
+The mod creates this file once and never overwrites your copy, so fixes to the defaults do not reach an existing file. To take the current defaults, move the file elsewhere and restart. See [`DOCS-ACTION-FRAMEWORK.md`](DOCS-ACTION-FRAMEWORK.md) for the format and [`DOCS-EFFECT-TYPES-REFERENCE.md`](DOCS-EFFECT-TYPES-REFERENCE.md) for effect parameters.
+
+---
+
 ## Step-by-Step Guide: Creating Your First Custom Action
 
-### 1. Open `StreamerBotConfig.json`
+### 1. Open `ChaosCastConfig.json`
 
 Find the `"CustomActions"` section (or add it after the last existing property).
 
@@ -103,14 +115,17 @@ Find the `"CustomActions"` section (or add it after the last existing property).
 
 ```json
 "CustomActions": {
-  "myaction": {
-    "DisplayName": "My First Action",
-    "Description": "Heals the target, then spawns a chicken.",
-    "Steps": [
-      { "Action": "heal", "Delay": 0 },
-      { "Action": "spawnchicken", "Delay": 2000 }
-    ],
-    "Enabled": true
+  "EnableCustomActions": true,
+  "CustomActions": {
+    "myaction": {
+      "DisplayName": "My First Action",
+      "Description": "Heals the target, then spawns a chicken.",
+      "Steps": [
+        { "Action": "heal", "Delay": 0 },
+        { "Action": "spawnchicken", "Delay": 2000 }
+      ],
+      "Enabled": true
+    }
   }
 }
 ```
@@ -289,7 +304,8 @@ Stoke the forge for the target, but also heal yourself.
 
 | File | Purpose |
 |---|---|
-| `StreamerBotConfig.json` | Define custom actions here |
+| `ModConfig/ChaosCast/ChaosCastConfig.json` | Define custom actions here |
+| `ModConfig/ChaosCast/ActionDefinitions.json` | Change default actions here |
 | `src/Config/CustomActionDefinition.cs` | Data model for action definitions |
 | `src/Config/CustomActionStep.cs` | Data model for individual steps |
 | `src/Helpers/ConditionEvaluator.cs` | Parses and evaluates condition expressions |

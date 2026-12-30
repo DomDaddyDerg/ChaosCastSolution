@@ -17,8 +17,8 @@
 
 1. Build the mod or get the release `.zip`
 2. Copy to your Vintage Story `Mods/` folder
-3. Start Vintage Story — the mod generates `StreamerBotConfig.json` in `ModConfig/`
-4. Set `"AuthorizedStreamerName": "DomDaddyDerg"` in the config
+3. Start Vintage Story — the mod generates `ChaosCastConfig.json` in `ModConfig/ChaosCast/`
+4. Set `"AuthorizedStreamerName"` to your in-game player name in the config
 5. Restart or run `/cast reload` in-game
 
 ---
@@ -142,7 +142,9 @@ Every action uses the same POST format:
 
 ---
 
-## All 43 Built-In Actions
+## Built-In Actions
+
+41 actions are set in `ActionDefinitions.json` and can be edited there. The Chains, Voting, Karma and Utility actions, `temporalsanctuary` and `bounty` are built into the code and are not in that file.
 
 See `DOCS-TESTING-GUIDE.md` for the full list with test commands and config keys.
 
@@ -230,14 +232,21 @@ string json = $"{{\"action\":\"spawndrifter\",\"target\":\"random\",\"viewer\":\
 ### "Connection refused" from Streamer.bot
 
 - Vintage Story must be running with the mod loaded **before** Streamer.bot sends the request.
-- Check that `HttpListenerPort` in config matches the URL in your C# sub-action (default: `8081`).
-- If port 8081 is in use, change both the config and Streamer.bot URL.
+- Check that `HttpListenerPrefix` in config matches the URL in your C# sub-action (default: `http://localhost:8081/vs/`).
+- If port 8081 is in use, change the port in both `HttpListenerPrefix` and the Streamer.bot URL, then restart the game.
 
 ### Actions fire but nothing happens in-game
 
 - Check Vintage Story server log for `[StreamerBot]` messages.
 - Verify `AuthorizedStreamerName` matches your in-game name exactly (case-insensitive but must match).
 - If `EnableSecurity` is `true`, only the authorized player's client can relay packets.
+
+### One action fails but others work
+
+- Search the server log for `[ChaosCast]` right after the action fires.
+- `Unknown entity '...'` means `ActionDefinitions.json` names a creature that does not exist in your game version or mods. Correct the code in that file.
+- Installs that created `ActionDefinitions.json` before the code fixes still contain codes the game does not have. Updating the mod never overwrites that file. Replace the codes listed under `[Unreleased]` in [`CHANGELOG.md`](../CHANGELOG.md), then run `/cast reload`.
+- If Streamer.bot reports status 400, the payload is not valid JSON or has no `action`. Escape quotes in viewer and donor names.
 
 ### "Cooldown" messages blocking actions
 
@@ -260,7 +269,7 @@ string json = $"{{\"action\":\"spawndrifter\",\"target\":\"random\",\"viewer\":\
 
 ### Mod crashes on startup
 
-- Delete `StreamerBotConfig.json` from `ModConfig/` — the mod will generate a fresh default
+- Delete `ChaosCastConfig.json` from `ModConfig/ChaosCast/` — the mod will generate a fresh default
 - Check for malformed JSON in the config file (missing commas, brackets)
 - Check server logs for the specific error message
 
@@ -303,6 +312,31 @@ Both pipelines produce identical `StreamerBotEventPacket` objects and feed into 
 4. Fill in `TwitchClientId`, `TwitchAccessToken`, `TwitchChannelName`
 5. Configure `TwitchRedeemMappings` for rewards you want handled natively
 6. Leave complex rewards mapped only in Streamer.bot � they won't appear in EventSub mappings so the mod ignores them
+
+### Streamer.bot only, including charity donations
+
+Use this when every action should come from Streamer.bot, for example Tiltify to Streamer.bot to ChaosCast.
+
+1. On the streamer's PC, open `ModConfig/ChaosCast/ChaosCastConfig.json` in the Vintage Story data folder (`%appdata%/VintagestoryData` by default on Windows).
+2. Find the existing `"TwitchEventSub"` section and set these two values. Leave the rest of the section as it is.
+
+```json
+"TwitchEventSub": {
+  "EnableTwitchEventSub": false,
+  "TwitchInputMode": "streamerbot"
+}
+```
+
+3. Restart the game.
+
+Either setting turns native Twitch input off. `EnableTwitchEventSub` is already `false` by default.
+
+ChaosCast cannot tell a donation from any other Streamer.bot request. To accept donations only, limit it in Streamer.bot:
+
+- Attach the ChaosCast HTTP sub-action only to your charity donation trigger.
+- Remove or disable it on channel point, command, bits and sub triggers.
+- Choose the action by donation amount inside Streamer.bot.
+- Send only `action`, `target` and `viewer`. Extra fields replace effect settings of the same name, so a field called `amount` would change how much `heal` or `feed` restores.
 
 ### No-Streamer.bot setup
 

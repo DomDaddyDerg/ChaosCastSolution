@@ -21,7 +21,7 @@
    - BisectHosting: File Manager → `Mods/` → Upload
    - Dedicated server: place in `VintageStoryData/Mods/`
 3. Restart the server
-4. The mod generates `ModConfig/StreamerBotConfig.json` on first run
+4. The mod generates `ModConfig/ChaosCast/ChaosCastConfig.json` on first run
 5. No firewall or port changes needed — the mod uses the existing game connection
 
 ### For the Streamer (Client)
@@ -42,7 +42,7 @@
 
 ## Configuration
 
-After first run, edit `ModConfig/StreamerBotConfig.json`:
+After first run, edit `ModConfig/ChaosCast/ChaosCastConfig.json`:
 
 ```json
 {
@@ -103,8 +103,8 @@ The release .zip is created at `bin/Release/chaoscast.zip`.
 ## Uninstalling
 
 1. Remove `chaoscast.zip` from the server and client `Mods/` folders
-2. Optionally delete from `ModConfig/`:
-   - `StreamerBotConfig.json`
+2. Optionally delete from `ModConfig/ChaosCast/`:
+   - `ChaosCastConfig.json`
    - `KarmaData.json`
    - `StreamerBotStats.json`
 3. Restart the server

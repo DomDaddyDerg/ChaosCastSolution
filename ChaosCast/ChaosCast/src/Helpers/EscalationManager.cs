@@ -54,6 +54,13 @@ namespace ChaosCast.Helpers
             cataclysmFired = false;
         }
 
+        public void UpdateConfig(ChaosCastConfig cfg)
+        {
+            config = cfg;
+            if (!config.Escalation.EnableEscalation)
+                RemoveTerrorEffects();
+        }
+
         /// <summary>
         /// Called when an action is executed. Adjusts meter based on action's alignment.
         /// </summary>
@@ -201,7 +208,7 @@ namespace ChaosCast.Helpers
                 if (player is IServerPlayer serverPlayer)
                 {
                     // Light slowness effect - using Stats system correctly
-                    serverPlayer.Entity.Stats.Set("walkspeed", "escalation_terror", 0.9f, false);
+                    serverPlayer.Entity.Stats.Set("walkspeed", "escalation_terror", -0.1f, false);
                 }
             }
         }

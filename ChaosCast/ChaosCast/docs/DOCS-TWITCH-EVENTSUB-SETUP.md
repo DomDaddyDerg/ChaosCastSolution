@@ -14,6 +14,8 @@ The mod supports three input modes, controlled by `TwitchInputMode` in your conf
 | `"twitch"` | ❌ Disabled | ✅ Running | No Streamer.bot — pure native Twitch integration |
 | `"streamerbot"` | ✅ Running | ❌ Disabled | Legacy / Streamer.bot-only setup |
 
+`"both"` and `"twitch"` also need `EnableTwitchEventSub` set to `true`. `"streamerbot"` keeps EventSub off whatever that setting says. The older value `"cast"` still works and means the same as `"streamerbot"`.
+
 ---
 
 ## Step 1: Create a Twitch Developer Application
@@ -51,7 +53,7 @@ Use **[https://twitchtokengenerator.com](https://twitchtokengenerator.com)**:
 
 ## Step 3: Configure the Mod
 
-Open `ModConfig/ChaosCast/StreamerBotConfig.json` (created on first run) and fill in the `TwitchEventSub` section:
+Open `ModConfig/ChaosCast/ChaosCastConfig.json` (created on first run) and fill in the `TwitchEventSub` section:
 
 ```json
 "TwitchEventSub": {

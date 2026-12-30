@@ -80,7 +80,7 @@ The switch statement in `ChaosCastModSystem.ExecuteAction()` is a legacy fallbac
 
 On `ModSystem.StartServerSide()`, `ActionRegistry.Initialize(sapi, jsonPath)` is called:
 
-1. Resolves the definitions path relative to the **Vintage Story ModData folder** (not the mod root). This lets the server operator override the file without redeploying the mod.
+1. Resolves the definitions path relative to **`ModConfig/ChaosCast/`** in the Vintage Story data folder (not the mod root). This lets the server operator override the file without redeploying the mod.
 2. Deserializes the JSON into an `ActionDefinitionCollection`.
 3. Logs the count of loaded actions.
 4. If `ValidateActionsOnStartup` is `true` (default), logs warnings for any `Enabled` actions whose `RequiredMod` is not loaded.
@@ -98,7 +98,7 @@ if (actionRegistry.TryGetAction(actionId, out var definition))
 
 ### Hot-reload
 
-Sending `/cast reload` (server command) calls `ActionRegistry.Reload()`, which re-reads the JSON file without restarting the server. Useful for tuning actions live during a stream.
+`/cast reload` re-reads `ActionDefinitions.json`. If the file is not valid JSON, the server logs the error and keeps the actions it already had.
 
 ---
 

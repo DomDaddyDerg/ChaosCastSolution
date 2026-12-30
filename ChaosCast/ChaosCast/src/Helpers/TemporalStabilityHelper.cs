@@ -1,5 +1,4 @@
 using System;
-using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
@@ -85,109 +84,6 @@ namespace ChaosCast.Helpers
             catch
             {
                 return 0;
-            }
-        }
-
-        public static void SpawnVoidParticles(IServerPlayer player, ICoreServerAPI sapi)
-        {
-            try
-            {
-                var pos = player.Entity.Pos.XYZ;
-                
-                sapi.World.SpawnParticles(new SimpleParticleProperties()
-                {
-                    MinPos = pos.AddCopy(-0.5, 0, -0.5),
-                    AddPos = new Vec3d(1, 2, 1),
-                    MinVelocity = new Vec3f(-0.2f, 0.5f, -0.2f),
-                    AddVelocity = new Vec3f(0.4f, 1f, 0.4f),
-                    MinSize = 0.3f,
-                    MaxSize = 0.8f,
-                    GravityEffect = -0.1f,
-                    LifeLength = 1.5f,
-                    MinQuantity = 20,
-                    AddQuantity = 30,
-                    Color = ColorUtil.ToRgba(200, 20, 20, 80),
-                    ParticleModel = EnumParticleModel.Cube,
-                    ShouldDieInLiquid = false,
-                    WithTerrainCollision = false
-                });
-            }
-            catch (Exception ex)
-            {
-                sapi.Logger.Error("[ChaosCast] Error spawning void particles: {0}", ex.Message);
-            }
-        }
-
-        public static void SpawnAstralParticles(IServerPlayer player, ICoreServerAPI sapi)
-        {
-            try
-            {
-                var pos = player.Entity.Pos.XYZ;
-                
-                sapi.World.SpawnParticles(new SimpleParticleProperties()
-                {
-                    MinPos = pos.AddCopy(-0.5, 0, -0.5),
-                    AddPos = new Vec3d(1, 2, 1),
-                    MinVelocity = new Vec3f(-0.2f, 0.5f, -0.2f),
-                    AddVelocity = new Vec3f(0.4f, 1f, 0.4f),
-                    MinSize = 0.3f,
-                    MaxSize = 0.8f,
-                    GravityEffect = -0.3f,
-                    LifeLength = 2f,
-                    MinQuantity = 30,
-                    AddQuantity = 40,
-                    Color = ColorUtil.ToRgba(200, 100, 200, 255),
-                    ParticleModel = EnumParticleModel.Cube,
-                    ShouldDieInLiquid = false,
-                    WithTerrainCollision = false,
-                    SelfPropelled = true
-                });
-            }
-            catch (Exception ex)
-            {
-                sapi.Logger.Error("[ChaosCast] Error spawning astral particles: {0}", ex.Message);
-            }
-        }
-
-        public static void PlayVoidSound(IServerPlayer player, ICoreServerAPI sapi)
-        {
-            try
-            {
-                sapi.World.PlaySoundAt(
-                    new AssetLocation("game:sounds/effect/deepbell"),
-                    player.Entity.Pos.X,
-                    player.Entity.Pos.Y,
-                    player.Entity.Pos.Z,
-                    null,
-                    true,
-                    32f,
-                    0.5f
-                );
-            }
-            catch (Exception ex)
-            {
-                sapi.Logger.Error("[ChaosCast] Error playing void sound: {0}", ex.Message);
-            }
-        }
-
-        public static void PlayAstralSound(IServerPlayer player, ICoreServerAPI sapi)
-        {
-            try
-            {
-                sapi.World.PlaySoundAt(
-                    new AssetLocation("game:sounds/effect/chime"),
-                    player.Entity.Pos.X,
-                    player.Entity.Pos.Y,
-                    player.Entity.Pos.Z,
-                    null,
-                    true,
-                    32f,
-                    1.0f
-                );
-            }
-            catch (Exception ex)
-            {
-                sapi.Logger.Error("[ChaosCast] Error playing astral sound: {0}", ex.Message);
             }
         }
     }

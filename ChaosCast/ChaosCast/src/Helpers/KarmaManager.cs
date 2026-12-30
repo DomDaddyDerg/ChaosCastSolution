@@ -41,6 +41,16 @@ namespace ChaosCast.Helpers
             LoadFromWorld();
         }
 
+        public void UpdateConfig(ChaosCastConfig cfg)
+        {
+            config = cfg;
+            if (!config.Karma.EnableKarma)
+            {
+                foreach (string name in karmaData.Keys)
+                    RemoveKarmaStats(name);
+            }
+        }
+
         public int AddKarma(string playerName, int amount)
         {
             if (string.IsNullOrWhiteSpace(playerName)) return 0;
@@ -203,7 +213,7 @@ namespace ChaosCast.Helpers
         private void ApplyDarkT2Effects(IServerPlayer player)
         {
             ApplyDarkT1Effects(player);
-            player.Entity.Stats.Set(KarmaSlowStat, "walkspeed", -(1.0f - 0.85f), false);
+            player.Entity.Stats.Set("walkspeed", KarmaSlowStat, -(1.0f - 0.85f), false);
         }
 
         private void ApplyDarkT3Effects(IServerPlayer player, string playerName)
@@ -211,7 +221,7 @@ namespace ChaosCast.Helpers
             RemoveKarmaStatsForPlayer(player);
             ParticleEffects.SpawnAtPlayer(ParticleType.Void, player, sapi);
             TemporalStabilityHelper.DrainStability(player, 0.02, sapi);
-            player.Entity.Stats.Set(KarmaSlowStat, "walkspeed", -(1.0f - 0.7f), false);
+            player.Entity.Stats.Set("walkspeed", KarmaSlowStat, -(1.0f - 0.7f), false);
 
             drifterSpawnCounters.TryGetValue(playerName, out int counter);
             counter++;
@@ -236,7 +246,7 @@ namespace ChaosCast.Helpers
         private void ApplyLightT2Effects(IServerPlayer player)
         {
             ApplyLightT1Effects(player);
-            player.Entity.Stats.Set(KarmaSpeedStat, "walkspeed", 1.15f - 1.0f, false);
+            player.Entity.Stats.Set("walkspeed", KarmaSpeedStat, 1.15f - 1.0f, false);
             TemporalStabilityHelper.RestoreStability(player, 0.01, sapi);
         }
 
@@ -245,7 +255,7 @@ namespace ChaosCast.Helpers
             RemoveKarmaStatsForPlayer(player);
             ParticleEffects.SpawnAtPlayer(ParticleType.Astral, player, sapi);
             PlayerEffectsHelper.HealPlayer(player, 0.5f, sapi);
-            player.Entity.Stats.Set(KarmaSpeedStat, "walkspeed", 1.3f - 1.0f, false);
+            player.Entity.Stats.Set("walkspeed", KarmaSpeedStat, 1.3f - 1.0f, false);
             TemporalStabilityHelper.RestoreStability(player, 0.01, sapi);
             PlayerEffectsHelper.FeedPlayer(player, 5f, sapi);
         }
@@ -254,8 +264,8 @@ namespace ChaosCast.Helpers
         {
             try
             {
-                player.Entity.Stats.Remove(KarmaSlowStat, "walkspeed");
-                player.Entity.Stats.Remove(KarmaSpeedStat, "walkspeed");
+                player.Entity.Stats.Remove("walkspeed", KarmaSlowStat);
+                player.Entity.Stats.Remove("walkspeed", KarmaSpeedStat);
             }
             catch { }
         }

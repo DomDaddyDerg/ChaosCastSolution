@@ -127,33 +127,6 @@ namespace ChaosCast.Helpers
             Spawn(type, player.Entity.Pos.XYZ, sapi);
         }
 
-        public static void SpawnCustom(Vec3d position, int r, int g, int b, int a, float size, int quantity, float gravity, float life, ICoreServerAPI sapi)
-        {
-            try
-            {
-                sapi.World.SpawnParticles(new SimpleParticleProperties()
-                {
-                    MinPos = position.AddCopy(-0.5, 0, -0.5),
-                    AddPos = new Vec3d(1.0, 1.5, 1.0),
-                    MinVelocity = new Vec3f(-0.2f, 0.2f, -0.2f),
-                    AddVelocity = new Vec3f(0.4f, 0.4f, 0.4f),
-                    MinSize = size * 0.5f,
-                    MaxSize = size,
-                    GravityEffect = gravity,
-                    LifeLength = life,
-                    MinQuantity = quantity / 2,
-                    AddQuantity = quantity / 2,
-                    Color = ColorUtil.ToRgba(a, r, g, b),
-                    ParticleModel = EnumParticleModel.Cube,
-                    ShouldDieInLiquid = gravity > 0
-                });
-            }
-            catch (Exception ex)
-            {
-                sapi.Logger.Error("[ChaosCast] Error spawning custom particles: {0}", ex.Message);
-            }
-        }
-
         private record ParticleDef(
             double Spread, double Height,
             float VelSpread, float VelUp,

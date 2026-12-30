@@ -659,7 +659,7 @@
         {
           "Type": "SpawnItemEntity",
           "Parameters": {
-            "itemCode": "game:ore-meteoriciron",
+            "itemCode": "game:metalbit-meteoriciron",
             "count": 2,
             "radius": 5
           }
@@ -758,7 +758,7 @@
         {
           "Type": "SpawnItemEntity",
           "Parameters": {
-            "itemCode": "game:ore-copper",
+            "itemCode": "game:ore-medium-nativecopper-andesite",
             "count": 2,
             "radius": 5
           }
@@ -873,8 +873,14 @@
         {
           "Type": "SpawnEntityMultipleTypes",
           "Parameters": {
-            "entityTypes": ["game:locust-normal", "game:locust-bronze"],
-            "countsPerType": [2, 2],
+            "entityTypes": [
+              "game:locust-corrupt",
+              "game:locust-bronze"
+            ],
+            "countsPerType": [
+              2,
+              2
+            ],
             "radius": 8
           }
         },
@@ -914,8 +920,14 @@
         {
           "Type": "SpawnEntityMultipleTypes",
           "Parameters": {
-            "entityTypes": ["game:wolf-male", "game:wolf-female"],
-            "countsPerType": [2, 1],
+            "entityTypes": [
+              "game:wolf-eurasian-adult-male",
+              "game:wolf-eurasian-adult-female"
+            ],
+            "countsPerType": [
+              2,
+              1
+            ],
             "radius": 8
           }
         },
@@ -955,8 +967,14 @@
         {
           "Type": "SpawnEntityMultipleTypes",
           "Parameters": {
-            "entityTypes": ["game:pig-wild-male", "game:pig-wild-female"],
-            "countsPerType": [2, 1],
+            "entityTypes": [
+              "game:pig-eurasian-adult-male",
+              "game:pig-eurasian-adult-female"
+            ],
+            "countsPerType": [
+              2,
+              1
+            ],
             "radius": 5
           }
         },
@@ -996,7 +1014,16 @@
         {
           "Type": "SpawnItemEntityRandom",
           "Parameters": {
-            "itemPool": ["game:ingot-iron", "game:ingot-copper", "game:ingot-tinbronze", "game:ingot-bismuthbronze", "game:ingot-blackbronze", "game:ingot-gold", "game:ingot-silver", "game:ingot-steel"],
+            "itemPool": [
+              "game:ingot-iron",
+              "game:ingot-copper",
+              "game:ingot-tinbronze",
+              "game:ingot-bismuthbronze",
+              "game:ingot-blackbronze",
+              "game:ingot-gold",
+              "game:ingot-silver",
+              "game:ingot-steel"
+            ],
             "count": 1,
             "radius": 5
           }
@@ -1030,7 +1057,13 @@
         {
           "Type": "SpawnItemEntityRandom",
           "Parameters": {
-            "itemPool": ["game:metalscrap-iron", "game:metalscrap-copper", "game:metalscrap-tinbronze", "game:stick", "game:drygrass"],
+            "itemPool": [
+              "game:metalbit-iron",
+              "game:metalbit-copper",
+              "game:metalbit-tinbronze",
+              "game:stick",
+              "game:drygrass"
+            ],
             "count": 5,
             "radius": 5
           }
@@ -1064,7 +1097,14 @@
         {
           "Type": "SpawnItemEntityRandom",
           "Parameters": {
-            "itemPool": ["game:bread-char", "game:fruit-blueberry", "game:fruit-cranberry", "game:vegetable-carrot", "game:vegetable-onion", "game:redmeat-cooked"],
+            "itemPool": [
+              "game:bread-spelt-perfect",
+              "game:fruit-blueberry",
+              "game:fruit-cranberry",
+              "game:vegetable-carrot",
+              "game:vegetable-onion",
+              "game:redmeat-cooked"
+            ],
             "count": 3,
             "radius": 5
           }
@@ -1105,7 +1145,13 @@
         {
           "Type": "SpawnItemEntityRandom",
           "Parameters": {
-            "itemPool": ["game:axe-copper", "game:pickaxe-copper", "game:shovel-copper", "game:sword-copper", "game:knife-copper"],
+            "itemPool": [
+              "game:axe-felling-copper",
+              "game:pickaxe-copper",
+              "game:shovel-copper",
+              "game:blade-falx-copper",
+              "game:knife-generic-copper"
+            ],
             "count": 1,
             "radius": 5
           }
@@ -1160,7 +1206,7 @@
         {
           "Type": "SpawnFallingBlock",
           "Parameters": {
-            "blockCode": "game:stone-granite",
+            "blockCode": "game:rock-granite",
             "count": 8,
             "radius": 10,
             "heightOffset": 3
@@ -1202,7 +1248,7 @@
         {
           "Type": "SpawnFallingBlock",
           "Parameters": {
-            "blockCode": "game:stone-andesite",
+            "blockCode": "game:rock-andesite",
             "count": 8,
             "radius": 15,
             "heightOffset": 5
@@ -1211,7 +1257,9 @@
         {
           "Type": "SpawnItemEntityRandom",
           "Parameters": {
-            "itemPool": ["game:ore-meteoriciron"],
+            "itemPool": [
+              "game:metalbit-meteoriciron"
+            ],
             "count": 3,
             "radius": 15
           }
@@ -1239,14 +1287,14 @@
           "Type": "SpawnItemEntityRandom",
           "Parameters": {
             "itemPool": [
-              "game:axe-iron",
+              "game:axe-felling-iron",
               "game:pickaxe-iron",
               "game:shovel-iron",
-              "game:sword-iron",
-              "game:knife-iron",
-              "game:axe-steel",
+              "game:blade-falx-iron",
+              "game:knife-generic-iron",
+              "game:axe-felling-steel",
               "game:pickaxe-steel",
-              "game:sword-steel",
+              "game:blade-falx-steel",
               "game:hammer-iron",
               "game:chisel-iron"
             ],
@@ -1293,11 +1341,11 @@
             "entityPool": [
               "game:drifter-normal",
               "game:drifter-deep",
-              "game:wolf-male",
-              "game:wolf-female",
-              "game:locust-normal",
+              "game:wolf-eurasian-adult-male",
+              "game:wolf-eurasian-adult-female",
+              "game:locust-corrupt",
               "game:locust-bronze",
-              "game:hyena-male"
+              "game:hyena-spotted-adult-male"
             ],
             "count": 6,
             "radius": 10
@@ -1343,7 +1391,10 @@
               "game:drifter-nightmare",
               "game:drifter-deep"
             ],
-            "countsPerType": [1, 2],
+            "countsPerType": [
+              1,
+              2
+            ],
             "radius": 10
           }
         },

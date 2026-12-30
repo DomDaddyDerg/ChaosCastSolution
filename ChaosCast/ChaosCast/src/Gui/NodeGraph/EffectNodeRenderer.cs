@@ -18,7 +18,6 @@ namespace ChaosCast.Gui.NodeGraph
         private static readonly string[] ChatTypes = { "Normal", "OwnPlayer", "AllPlayers", "Operator" };
         private static readonly string[] WeatherTypes = { "clear", "rain", "storm" };
         private static readonly string[] TimeOfDay = { "dawn", "sunrise", "noon", "day", "dusk", "sunset", "midnight", "night" };
-        private static readonly string[] Categories = { "dark", "light", "neutral" };
 
         private static readonly string[] SoundKeys =
         {

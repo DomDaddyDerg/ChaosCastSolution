@@ -71,7 +71,7 @@ A single reference document for verifying every system in the ChaosCast mod — 
 **Checklist:**
 - [ ] Vintage Story server and client both running on same or separate machines
 - [ ] Mod `.dll` deployed to `%appdata%/VintagestoryData/Mods/` on the **client** machine
-- [ ] `ChaosCastConfig.json` present in `%appdata%/VintagestoryData/ModConfig/`
+- [ ] `ChaosCastConfig.json` present in `%appdata%/VintagestoryData/ModConfig/ChaosCast/`
 - [ ] At least one player online on the test server
 - [ ] Log output accessible (client log: `%appdata%/VintagestoryData/Logs/client-main.txt`)
 
@@ -100,7 +100,7 @@ dotnet build ChaosCast\ChaosCast\ChaosCast.csproj -c Debug
 
 ## 3. Configuration File Validation
 
-Config file path: `%appdata%/VintagestoryData/ModConfig/ChaosCastConfig.json`
+Config file path: `%appdata%/VintagestoryData/ModConfig/ChaosCast/ChaosCastConfig.json`
 
 ### 3.1 Defaults Test
 - [ ] Delete `ChaosCastConfig.json`, start client — confirm file is regenerated with defaults
@@ -115,7 +115,7 @@ Config file path: `%appdata%/VintagestoryData/ModConfig/ChaosCastConfig.json`
 |------------|-------------------------------|
 | `AuthorizedStreamerName` | Only packets from this username are relayed |
 | `EnableSecurity` | `false` = all packets pass; `true` = enforces streamer name check |
-| `HttpListenerPort` | Changes the port the local HTTP listener binds to |
+| `HttpListenerPrefix` | Changes the address and port the local HTTP listener binds to. `HttpListenerPort` is not read. |
 | `TwitchInputMode` | `"cast"`, `"twitch"`, or `"both"` — controls which input paths are active |
 | `EnableKarma` | `false` disables karma HUD and karma tracking |
 | `EnableEscalation` | `false` disables doom meter |
@@ -248,7 +248,7 @@ For each test below, send a POST payload (Streamer.bot mode) or trigger via mapp
 | `temporalstorm` | ModifyTemporalStabilityRadius | All players in radius lose stability |
 
 - [ ] Stability cannot go below 0 or above 1.0
-- [ ] Custom sounds play on void rift and astral blessing (if configured)
+- [ ] Sounds play on void rift and astral blessing
 - [ ] Radius effect hits all players within `TemporalStormRadius` (default: 20 blocks)
 
 ### 8.3 Saturation & Speed
@@ -283,10 +283,10 @@ For each test below, send a POST payload (Streamer.bot mode) or trigger via mapp
 
 | Action | Expected Entity | Config Key |
 |--------|----------------|------------|
-| `spawndrifters` | `game:drifter-normal` x N | `SpawnDrifterCount` |
-| `spawnlocusts` | `game:locust-normal` x N | `SpawnLocustCount` |
-| `spawnwolves` | `game:wolf-adult` x N | `SpawnWolfCount` |
-| `spawnchickens` | `game:chicken-female` x N | `SpawnChickenCount` |
+| `spawndrifter` | 2 x `game:drifter-normal` | counts in `ActionDefinitions.json` |
+| `spawnlocust` | 2 x `game:locust-corrupt`, 2 x `game:locust-bronze` | counts in `ActionDefinitions.json` |
+| `spawnwolf` | 2 x `game:wolf-eurasian-adult-male`, 1 x `game:wolf-eurasian-adult-female` | counts in `ActionDefinitions.json` |
+| `spawnchicken` | 5 x `game:chicken-hen` | counts in `ActionDefinitions.json` |
 | `randomenemy` | SpawnEntityRandom — random hostile | pool in ActionDefinitions |
 | `horde` | SpawnEntityMultipleTypes — mixed mob group | `RandomHordeMinCount`/`MaxCount` |
 | `bossraid` | Boss + escort drifters | `BossRaidSpawnRadius`, `BossRaidEscortCount` |

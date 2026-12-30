@@ -162,6 +162,7 @@ namespace ChaosCast
             api.Event.RegisterGameTickListener(DrainPendingPackets, 50);
 
             string inputMode = config.TwitchEventSub?.TwitchInputMode?.ToLowerInvariant() ?? "both";
+            bool streamerBotOnly = inputMode == "streamerbot" || inputMode == "cast";
 
             // Start HttpListener unless running in twitch-only mode
             if (inputMode != "twitch")
@@ -188,11 +189,11 @@ namespace ChaosCast
             }
 
             // Start Twitch EventSub client unless running in streamerbot-only mode
-            if (inputMode != "cast" && config.TwitchEventSub != null && config.TwitchEventSub.EnableTwitchEventSub)
+            if (!streamerBotOnly && config.TwitchEventSub != null && config.TwitchEventSub.EnableTwitchEventSub)
             {
                 StartTwitchEventSubClient();
             }
-            else if (inputMode == "cast")
+            else if (streamerBotOnly)
             {
                 Mod.Logger.Notification("[ChaosCast] Twitch EventSub disabled, using Streamer.bot only");
             }
@@ -544,43 +545,44 @@ namespace ChaosCast
             LoadConfiguration(api);
             InitializeCooldownManager();
 
+            // Managers are always initialized so that /cast reload can enable them later
             statisticsManager = new StatisticsManager();
+            statisticsManager.Initialize(api);
             if (config.Statistics.EnableStatistics)
             {
-                statisticsManager.Initialize(api);
                 Mod.Logger.Notification("[ChaosCast] Statistics manager initialized");
             }
 
             votingManager = new VotingManager();
 
             karmaManager = new KarmaManager();
+            karmaManager.Initialize(api, config);
             if (config.Karma.EnableKarma)
             {
-                karmaManager.Initialize(api, config);
                 Mod.Logger.Notification("[ChaosCast] Karma system initialized");
             }
 
             // Phase 17: Initialize Escalation/Doom Meter system
             escalationManager = new EscalationManager();
+            escalationManager.Initialize(api, config);
             if (config.Escalation.EnableEscalation)
             {
-                escalationManager.Initialize(api, config);
                 Mod.Logger.Notification("[ChaosCast] Escalation/Doom Meter system initialized");
             }
 
             // Phase 18: Initialize Bounty Board system
             bountyManager = new BountyManager();
+            bountyManager.Initialize(api, config);
             if (config.Bounties.EnableBounties)
             {
-                bountyManager.Initialize(api, config);
                 Mod.Logger.Notification("[ChaosCast] Bounty Board system initialized (threshold: {0})", config.Bounties.BountyThreshold);
             }
 
             // Phase 19: Initialize Combo System
             comboTracker = new ComboTracker();
+            comboTracker.Initialize(api, config, karmaManager);
             if (config.Combos.EnableCombos)
             {
-                comboTracker.Initialize(api, config, karmaManager);
                 Mod.Logger.Notification("[ChaosCast] Combo System initialized (window: {0}s, min viewers: {1})", 
                     config.Combos.ComboWindowSeconds, config.Combos.ComboMinViewers);
             }
@@ -595,6 +597,7 @@ namespace ChaosCast
                 effectExecutor.Initialize(api);
 
                 Mod.Logger.Notification("[ChaosCast] Data-driven action system initialized ({0} actions loaded)", actionRegistry.Count);
+
             }
             else
             {
@@ -636,26 +639,17 @@ namespace ChaosCast
 
             api.Event.GameWorldSave += OnWorldSave;
 
-            if (config.Karma.EnableKarma)
-            {
-                api.Event.PlayerJoin += OnPlayerJoinSendKarma;
-            }
-
-            if (config.Escalation.EnableEscalation)
-            {
-                api.Event.PlayerJoin += OnPlayerJoinSendEscalation;
-            }
-
-            if (config.Bounties.EnableBounties)
-            {
-                api.Event.PlayerJoin += OnPlayerJoinSendBounty;
-            }
+            api.Event.PlayerJoin += OnPlayerJoinSendKarma;
+            api.Event.PlayerJoin += OnPlayerJoinSendEscalation;
+            api.Event.PlayerJoin += OnPlayerJoinSendBounty;
         }
 
         private void OnPlayerJoinSendKarma(IServerPlayer player)
         {
             try
             {
+                if (!config.Karma.EnableKarma) return;
+
                 int karma = karmaManager.GetKarma(player.PlayerName);
                 if (karma != 0)
                 {
@@ -673,7 +667,7 @@ namespace ChaosCast
         {
             try
             {
-                if (escalationManager == null || escalationManager.MeterValue <= 0) return;
+                if (!config.Escalation.EnableEscalation || escalationManager == null || escalationManager.MeterValue <= 0) return;
 
                 var packet = new EscalationUpdatePacket
                 {
@@ -694,7 +688,7 @@ namespace ChaosCast
         {
             try
             {
-                if (bountyManager == null) return;
+                if (!config.Bounties.EnableBounties || bountyManager == null) return;
 
                 int bounty = bountyManager.GetBounty(player.PlayerName);
                 if (bounty <= 0) return;
@@ -799,6 +793,11 @@ namespace ChaosCast
                 case "reload":
                     LoadConfiguration(sapi);
                     InitializeCooldownManager();
+                    karmaManager.UpdateConfig(config);
+                    escalationManager.UpdateConfig(config);
+                    bountyManager.UpdateConfig(config);
+                    comboTracker.UpdateConfig(config);
+                    actionRegistry?.LoadDefinitions();
 
                     // Reconnect EventSub client with updated config (client-side only, but config reloads on server too)
                     if (twitchEventSubClient != null)
@@ -1613,7 +1612,7 @@ namespace ChaosCast
                 triggeringViewer, 
                 target.PlayerName);
 
-            TemporalStabilityHelper.PlayAstralSound(target, sapi);
+            SoundEffects.PlayAtPlayer("astral", target, sapi);
             TemporalSanctuaryManager.SpawnSanctuaryParticles(targetPos, config.Temporal.TemporalSanctuaryRadius, sapi);
 
             string successFeedback = PlayerResolver.GetTargetingFeedback(targetPlayer, target, resolvedMethod, triggeringViewer);

@@ -18,7 +18,6 @@ namespace ChaosCast.Helpers
         private ICoreServerAPI sapi;
         private string definitionsPath;
         private Dictionary<string, ActionDefinition> actions;
-        private DateTime lastLoadTime;
 
         /// <summary>
         /// Total number of loaded actions.
@@ -104,7 +103,6 @@ namespace ChaosCast.Helpers
             }
 
             actions = new Dictionary<string, ActionDefinition>(collection.Actions, StringComparer.OrdinalIgnoreCase);
-            lastLoadTime = DateTime.UtcNow;
 
             sapi.Logger.Notification("[ChaosCast] ActionRegistry loaded {0} action definitions from JSON", actions.Count);
 
@@ -228,60 +226,6 @@ namespace ChaosCast.Helpers
             }
 
             return false;
-        }
-
-        /// <summary>
-        /// Gets all enabled action IDs.
-        /// </summary>
-        public List<string> GetAllActionIds()
-        {
-            var ids = new List<string>();
-            foreach (var kvp in actions)
-            {
-                if (kvp.Value.Enabled)
-                {
-                    // Check mod requirement
-                    if (!string.IsNullOrEmpty(kvp.Value.RequiredMod))
-                    {
-                        if (!sapi.ModLoader.IsModEnabled(kvp.Value.RequiredMod))
-                        {
-                            continue;
-                        }
-                    }
-
-                    ids.Add(kvp.Key);
-                }
-            }
-            return ids;
-        }
-
-        /// <summary>
-        /// Gets detailed information about a specific action.
-        /// </summary>
-        public string GetActionInfo(string actionId)
-        {
-            if (TryGetAction(actionId, out var action))
-            {
-                return $"Action: {action.ActionId}\n" +
-                       $"  Display Name: {action.DisplayName}\n" +
-                       $"  Category: {action.Category}\n" +
-                       $"  Karma: {action.Karma}\n" +
-                       $"  Cooldown: {action.Cooldown}s\n" +
-                       $"  Cost: {action.Cost}\n" +
-                       $"  Effects: {action.Effects.Count}\n" +
-                       $"  Required Mod: {(string.IsNullOrEmpty(action.RequiredMod) ? "None" : action.RequiredMod)}\n" +
-                       $"  Enabled: {action.Enabled}";
-            }
-
-            return $"Action '{actionId}' not found";
-        }
-
-        /// <summary>
-        /// Returns the time when definitions were last loaded.
-        /// </summary>
-        public DateTime GetLastLoadTime()
-        {
-            return lastLoadTime;
         }
     }
 }

@@ -1,6 +1,6 @@
 # DOCS-CONFIGURATION — All Config Fields Reference
 
-**File:** `StreamerBotConfig.json` (located in Vintage Story `ModConfig/` folder)  
+**File:** `ModConfig/ChaosCast/ChaosCastConfig.json` inside the Vintage Story data folder (`%appdata%/VintagestoryData` by default on Windows)  
 **Last Updated:** 2025
 
 ---
@@ -8,7 +8,11 @@
 ## How Configuration Works
 
 - Config is loaded on mod startup and creates a default file if missing.
-- Use `/cast reload` in-game to hot-reload changes without restarting.
+- Use `/cast reload` in-game to hot-reload the server's copy of this file without restarting.
+- `Http` and `TwitchEventSub` settings are read by the streamer's client when it joins a world. `/cast reload` does not apply them. Restart the game after changing them.
+- `/cast reload` also re-reads `ActionDefinitions.json`. If that file is not valid JSON, the server logs the error and keeps the actions it already had.
+- In multiplayer, edit `Http` and `TwitchEventSub` on the streamer's PC. Edit everything else, and `ActionDefinitions.json`, on the server.
+- Settings are grouped in sections. `EnableKarma` lives under `"Karma"`, and `TwitchInputMode` lives under `"TwitchEventSub"`.
 - All fields have sensible defaults — the mod works out of the box.
 
 ---
@@ -17,9 +21,9 @@
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
-| `AuthorizedStreamerName` | string | `"DomDaddyDerg"` | The in-game player name allowed to relay packets. Case-insensitive. |
+| `AuthorizedStreamerName` | string | `""` | The in-game player name allowed to relay packets. Case-insensitive. |
 | `AuthorizedStreamerUID` | string | `""` | Legacy UID fallback — not used if name is set. |
-| `EnableSecurity` | bool | `true` | When `true`, only the authorized player can relay Streamer.bot packets. |
+| `EnableSecurity` | bool | `false` | When `true`, only the authorized player can relay Streamer.bot packets. |
 | `LogSecurityViolations` | bool | `true` | Log when unauthorized players attempt to send packets. |
 
 ---
@@ -28,7 +32,7 @@
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
-| `HttpListenerPort` | int | `8081` | Port for the local HTTP listener. |
+| `HttpListenerPort` | int | `8081` | Not read by the listener. Change the port in `HttpListenerPrefix`. |
 | `HttpListenerPrefix` | string | `"http://localhost:8081/vs/"` | Full URL prefix. Must end with `/`. |
 
 ---
@@ -239,7 +243,7 @@ Controls the JSON-driven action pipeline (`ActionDefinitions.json` → `ActionRe
 | Field | Type | Default | Description |
 |---|---|---|---|
 | `EnableDataDrivenActions` | bool | `true` | Master toggle for the JSON action pipeline. When `false`, all action lookups fall through directly to the legacy switch statement. |
-| `ActionDefinitionsPath` | string | `"ActionDefinitions.json"` | Path to the action definitions file, relative to the Vintage Story ModData folder. Can be an absolute path to load from a custom location. |
+| `ActionDefinitionsPath` | string | `"ActionDefinitions.json"` | Path to the action definitions file, relative to `ModConfig/ChaosCast/`. Can be an absolute path to load from a custom location. |
 | `ValidateActionsOnStartup` | bool | `true` | When `true`, logs warnings at startup for any enabled action whose `RequiredMod` is not currently loaded on the server. |
 | `AllowCustomActionFiles` | bool | `true` | When `true`, additional action definition files can be loaded alongside the primary file (reserved for future multi-file support). |
 
@@ -256,7 +260,6 @@ Controls the JSON-driven action pipeline (`ActionDefinitions.json` → `ActionRe
 
 ---
 
-<<<<<<< HEAD:ChaosCast/ChaosCast/docs/DOCS-CONFIGURATION.md
 ## Twitch EventSub (`TwitchEventSub`)
 
 Native Twitch EventSub integration � receive channel point redeems and chat commands directly without Streamer.bot.
@@ -269,7 +272,7 @@ Native Twitch EventSub integration � receive channel point redeems and chat comm
 | `TwitchClientId` | string | `""` | Client ID from your Twitch Developer Console app |
 | `TwitchAccessToken` | string | `""` | User access token with required OAuth scopes |
 | `TwitchChannelName` | string | `""` | Broadcaster channel login name (lowercase) |
-| `TwitchInputMode` | string | `"both"` | `"streamerbot"`, `"twitch"`, or `"both"` |
+| `TwitchInputMode` | string | `"both"` | `"streamerbot"`, `"twitch"`, or `"both"`. `"streamerbot"` turns EventSub off even if `EnableTwitchEventSub` is `true`. See [Streamer.bot only](DOCS-SETUP-GUIDE.md#streamerbot-only-including-charity-donations). |
 | `EnableTwitchRedeems` | bool | `true` | Allow channel point redeem events to fire actions |
 | `EnableTwitchChatCommands` | bool | `true` | Allow chat `!command` events to fire actions |
 | `TwitchCommandPrefix` | string | `"!"` | Prefix character for chat command triggers |
@@ -303,87 +306,15 @@ Native Twitch EventSub integration � receive channel point redeems and chat comm
 ```
 
 **Required OAuth Scopes:** `channel:read:redemptions`, `user:read:chat`
-=======
-## Custom Sounds
 
-The custom sounds system allows user-configurable sound aliases and supports custom `.ogg` files. See [`DOCS-CUSTOM-SOUNDS.md`](DOCS-CUSTOM-SOUNDS.md) for full documentation.
+---
 
-| Field | Type | Default | Description |
-|---|---|---|---|
-| `EnableCustomSounds` | bool | `true` | Master toggle for custom sound aliases and auto-discovery. |
-| `CustomSoundAliases` | dict | `{}` | Dictionary of custom sound aliases. Key = alias name, Value = `CustomSoundEntry` object. |
+## Sounds
 
-### CustomSoundEntry
-
-Each custom sound alias has these properties:
-
-| Field | Type | Default | Description |
-|---|---|---|---|
-| `AssetPath` | string | *(required)* | Vintage Story asset location. Examples: `"game:sounds/effect/chime"`, `"twitchvsintegrationproject:sounds/custom/mysound"` |
-| `Range` | float | `16.0` | Hearing distance in blocks. |
-| `Volume` | float | `1.0` | Volume multiplier (0.0 = silent, 2.0 = double volume). |
-
-### Example Configuration
-
-```json
-"CustomSounds": {
-  "EnableCustomSounds": true,
-  "CustomSoundAliases": {
-    "epic": {
-      "AssetPath": "game:sounds/effect/translocate-breakdimension",
-      "Range": 48.0,
-      "Volume": 1.5
-    },
-    "oof": {
-      "AssetPath": "game:sounds/player/hurt1",
-      "Range": 24.0,
-      "Volume": 0.8
-    },
-    "custom1": {
-      "AssetPath": "twitchvsintegrationproject:sounds/custom/mysound",
-      "Range": 16.0,
-      "Volume": 1.0
-    }
-  }
-}
-```
-
-### Sound Sources
-
-The system supports 4 sound sources with automatic discovery:
-
-1. **Built-in Aliases** (12 hardcoded): `void`, `astral`, `fire`, `steam`, `toolbreak`, `anvil`, `teleport`, `hurt`, `crash`, `deepbell`, `wolf`, `locust`
-2. **Config Aliases** (above): Custom shortcuts defined in config
-3. **Bundled Sounds**: `.ogg` files in `assets/twitchvsintegrationproject/sounds/custom/` (shipped with mod)
-4. **User Sounds**: `.ogg` files in `ModConfig/TwitchVsIntegration/CustomSounds/` (added by streamers)
-
-### Priority Order
-
-When the same sound name exists in multiple sources:
-
-```
-Config Aliases (highest)
-    ↓
-User .ogg files
-    ↓
-Bundled .ogg files
-    ↓
-Built-in aliases (lowest)
-```
-
-### Hot-Reload
-
-Changes to `CustomSoundAliases` take effect immediately with `/streamerbot reload` or `/streamerbot sounds reload`.
-
-### Related Commands
-
-- `/streamerbot sounds list` — Show all available sounds with source labels
-- `/streamerbot sounds test <soundName>` — Play a sound at your location for testing
-- `/streamerbot sounds reload` — Reload config aliases and re-scan sound folders
+Sounds have no settings in `ChaosCastConfig.json`. They are set on each action. See [`DOCS-CUSTOM-SOUNDS.md`](DOCS-CUSTOM-SOUNDS.md).
 
 ---
 
 **See Also:**
-- [DOCS-CUSTOM-SOUNDS.md](DOCS-CUSTOM-SOUNDS.md) — Complete custom sounds guide
+- [DOCS-CUSTOM-SOUNDS.md](DOCS-CUSTOM-SOUNDS.md) — Built-in sound names and how to use game sounds
 - [DOCS-EFFECT-TYPES-REFERENCE.md](DOCS-EFFECT-TYPES-REFERENCE.md) — PlaySound effect parameters
->>>>>>> origin/dev:TwitchVsIntegrationProject/TwitchVsIntegrationProject/docs/DOCS-CONFIGURATION.md

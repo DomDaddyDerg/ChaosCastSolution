@@ -1,6 +1,6 @@
 # ChaosCast
 
-> **Twitch chaos integration for Vintage Story.** Let your chat trigger in-game mayhem — mob spawns, forge sabotage, weather, temporal rifts, bounties, karma, voting, escalating doom, and 43+ built-in actions.
+> **Twitch chaos integration for Vintage Story.** Let your chat trigger in-game mayhem — mob spawns, forge sabotage, weather, temporal rifts, bounties, karma, voting, escalating doom, and 50+ built-in actions.
 
 [![Build & Validate](https://github.com/DomDaddyDerg/ChaosCastSolution/actions/workflows/build.yml/badge.svg)](https://github.com/DomDaddyDerg/ChaosCastSolution/actions/workflows/build.yml)
 
@@ -31,7 +31,7 @@
 ChaosCast is a server+client mod that bridges your Twitch channel to Vintage Story. Viewers trigger actions through channel point redeems or chat commands. The streamer's game client relays those events to the server over the existing game connection — **no extra ports, no firewall rules**.
 
 **Highlights:**
-- 43+ built-in actions (spawns, temporal, forge, weather, items, effects)
+- 50+ built-in actions (spawns, temporal, forge, weather, items, effects)
 - JSON-driven custom actions — define new actions without rewriting code
 - Karma system — viewer choices shift the streamer between Light and Dark
 - Escalating Doom Meter — builds toward server-wide cataclysm events
@@ -216,12 +216,14 @@ Use [twitchtokengenerator.com](https://twitchtokengenerator.com):
 | `"streamerbot"` | ✅ | ❌ |
 | `"twitch"` | ❌ | ✅ |
 
+For Streamer.bot-only input, set `TwitchInputMode` to `"streamerbot"`. See [Streamer.bot only, including charity donations](ChaosCast/ChaosCast/docs/DOCS-SETUP-GUIDE.md#streamerbot-only-including-charity-donations).
+
 ---
 
 ## Configuration
 
 Config file: `ModConfig/ChaosCast/ChaosCastConfig.json`  
-Hot-reload (no restart needed): `/cast reload`
+Hot-reload: `/cast reload`. Changes to `Http` or `TwitchEventSub` need a restart.
 
 Key sections:
 
@@ -431,12 +433,13 @@ The release workflow fires automatically and publishes a GitHub Release with the
 
 **HTTP listener won't start**
 - Check that port 8081 is not in use: `netstat -ano | findstr 8081`
-- Change `HttpListenerPort` in config and update Streamer.bot to match
+- Change the port in `HttpListenerPrefix`, update Streamer.bot to match, and restart the game
 
 **Actions fire but nothing happens**
+- Check the server log for `[ChaosCast]` warnings, such as `Unknown entity`
 - Run `/cast status` — verify you are the authorized player
 - Check `AuthorizedStreamerName` matches your exact in-game name (case-insensitive)
-- Confirm `EnableSecurity` is `true` and you are connected as that player
+- If `EnableSecurity` is `true`, confirm you are connected as that player
 
 **Streamer.bot isn't sending anything**
 - Test directly with PowerShell:

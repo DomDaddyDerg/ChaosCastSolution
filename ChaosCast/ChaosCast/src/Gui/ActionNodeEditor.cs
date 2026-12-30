@@ -44,7 +44,6 @@ namespace ChaosCast.Gui
 
         // ── Action Definitions (for the import list) ──────────────────────────────
         private List<ActionDefinition> loadedDefinitions = new();
-        private int selectedActionIndex = -1;
         private ActionDefinitionCollection loadedCollection = new();
         private string actionDefsPath = "";
 

@@ -168,7 +168,7 @@
     <PropertyGroup>
       <PackageDir>$(MSBuildProjectDirectory)\bin\Release\package</PackageDir>
       <PackageStageDir>$(PackageDir)\_stage</PackageStageDir>
-      <ModVersion>0.0.1</ModVersion>
+      <ModVersion>0.0.3</ModVersion>
       <ZipName>ChaosCast-$(ModVersion)-alpha.zip</ZipName>
     </PropertyGroup>
 

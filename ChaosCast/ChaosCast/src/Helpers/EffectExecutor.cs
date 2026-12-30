@@ -216,10 +216,10 @@ namespace ChaosCast.Helpers
             var amount = ctx.Effect.GetParam<double>("amount");
             var mode = ctx.Effect.GetParam<string>("mode", "add");
 
-            var saturation = ctx.TargetPlayer.Entity.WatchedAttributes.GetTreeAttribute("saturation");
+            var saturation = ctx.TargetPlayer.Entity.WatchedAttributes.GetTreeAttribute("hunger");
             if (saturation == null)
             {
-                sapi.Logger.Warning("[ChaosCast] ModifySaturation: Player has no saturation attribute");
+                sapi.Logger.Warning("[ChaosCast] ModifySaturation: Player has no hunger attribute");
                 return;
             }
 
@@ -235,7 +235,7 @@ namespace ChaosCast.Helpers
                 saturation.SetFloat("currentsaturation", Math.Clamp((float)amount, 0, maxSat));
             }
 
-            ctx.TargetPlayer.Entity.WatchedAttributes.MarkPathDirty("saturation");
+            ctx.TargetPlayer.Entity.WatchedAttributes.MarkPathDirty("hunger");
         }
 
         /// <summary>
@@ -248,7 +248,8 @@ namespace ChaosCast.Helpers
             var duration = ctx.Effect.GetParam<int>("duration", 30);
 
             var statCode = "walkspeed";
-            ctx.TargetPlayer.Entity.Stats.Set(statCode, "streamerbot_speed", (float)multiplier, false);
+            // Walk speed is the sum of its modifiers on a base of 1, so store the difference from 1
+            ctx.TargetPlayer.Entity.Stats.Set(statCode, "streamerbot_speed", (float)(multiplier - 1.0), false);
 
             // Auto-remove after duration
             sapi.Event.RegisterCallback((dt) =>
@@ -386,7 +387,7 @@ namespace ChaosCast.Helpers
             var entityType = sapi.World.GetEntityType(new AssetLocation(entityCode));
             if (entityType == null)
             {
-                sapi.Logger.Warning("[ChaosCast] SpawnEntity: Unknown entity '{0}'", entityCode);
+                ReportUnknownEntity(ctx, entityCode);
                 return;
             }
 
@@ -412,6 +413,18 @@ namespace ChaosCast.Helpers
 
                     sapi.World.SpawnEntity(entity);
                 }
+            }
+        }
+
+        private void ReportUnknownEntity(EffectContext ctx, string entityCode, bool notifyPlayer = true)
+        {
+            sapi.Logger.Warning("[ChaosCast] {0}: Unknown entity '{1}', so it was not spawned. The code does not exist in this game version or in the installed mods. Correct it in ModConfig/ChaosCast/ActionDefinitions.json.",
+                ctx.Effect.Type, entityCode);
+
+            if (notifyPlayer)
+            {
+                ctx.TargetPlayer.SendMessage(GlobalConstants.GeneralChatGroup,
+                    $"[ChaosCast] Could not spawn '{entityCode}': unknown entity. See the server log.", EnumChatType.CommandError);
             }
         }
 
@@ -623,9 +636,9 @@ namespace ChaosCast.Helpers
             double currentHour = calendar.HourOfDay;
             double hourDiff = targetHour - currentHour;
 
-            if (hourDiff < 0) hourDiff += 24;
+            if (hourDiff < 0) hourDiff += calendar.HoursPerDay;
 
-            calendar.Add((float)(hourDiff * sapi.World.Calendar.HoursPerDay));
+            calendar.Add((float)hourDiff);
         }
 
         /// <summary>
@@ -720,12 +733,12 @@ namespace ChaosCast.Helpers
             if (mode == "add")
             {
                 int newDurability = Math.Clamp(currentDurability + amount, 0, maxDurability);
-                itemstack.Attributes.SetInt("durability", maxDurability - newDurability);
+                itemstack.Attributes.SetInt("durability", newDurability);
             }
             else if (mode == "set")
             {
                 int clamped = Math.Clamp(amount, 0, maxDurability);
-                itemstack.Attributes.SetInt("durability", maxDurability - clamped);
+                itemstack.Attributes.SetInt("durability", clamped);
             }
 
             activeSlot.MarkDirty();
@@ -1164,7 +1177,7 @@ namespace ChaosCast.Helpers
                 var entityType = sapi.World.GetEntityType(new AssetLocation(randomEntity));
                 if (entityType == null)
                 {
-                    sapi.Logger.Warning("[ChaosCast] SpawnEntityRandom: Unknown entity '{0}'", randomEntity);
+                    ReportUnknownEntity(ctx, randomEntity, notifyPlayer: false);
                     continue;
                 }
 
@@ -1256,7 +1269,7 @@ namespace ChaosCast.Helpers
                 var entityType = sapi.World.GetEntityType(new AssetLocation(entityCode));
                 if (entityType == null)
                 {
-                    sapi.Logger.Warning("[ChaosCast] SpawnEntityMultipleTypes: Unknown entity '{0}'", entityCode);
+                    ReportUnknownEntity(ctx, entityCode);
                     continue;
                 }
 
@@ -1319,5 +1332,6 @@ namespace ChaosCast.Helpers
         }
 
         #endregion
+
     }
 }

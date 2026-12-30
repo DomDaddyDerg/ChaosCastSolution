@@ -63,7 +63,7 @@ Add to or set the player's food saturation.
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `amount` | double | — | Saturation points to add or set (game units; max ≈ 3000) |
+| `amount` | double | — | Saturation points to add or set (game units; capped at the player's maximum, 1500 by default) |
 | `mode` | string | `"add"` | `"add"` or `"set"` |
 
 ```json
@@ -113,116 +113,16 @@ Deal direct damage to the player.
 
 ### PlaySound
 
-Play a named sound effect at the player or at a fixed position. Supports 4 sound sources: built-in aliases (12), config aliases, bundled .ogg files, and user .ogg files. See [DOCS-CUSTOM-SOUNDS.md](DOCS-CUSTOM-SOUNDS.md) for full sound system documentation.
+Play a sound at the target player. See [DOCS-CUSTOM-SOUNDS.md](DOCS-CUSTOM-SOUNDS.md) for the sound each built-in name plays.
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `sound` | string | — | Sound alias or asset path. Examples: `"void"` (built-in), `"epic"` (config alias), `"example_test"` (bundled .ogg), `"mysound"` (user .ogg), `"game:sounds/effect/chime"` (raw asset path) |
-| `atPlayer` | bool | `true` | `true` = play at target player position; `false` = play at world origin (not recommended) |
-| `volume` | float | *(from sound definition)* | **Optional.** Volume multiplier override (0.0 = silent, 1.0 = normal, 2.0 = double). Overrides the sound's default volume. |
-| `range` | float | *(from sound definition)* | **Optional.** Hearing distance override in blocks. Overrides the sound's default range. |
+| `sound` | string | — | Built-in name such as `"void"`, or a full path such as `"game:sounds/effect/anvilhit3"` |
+| `atPlayer` | bool | `true` | Both values play the sound at the target player |
+| `volume` | float | *(from the built-in sound, or 1.0)* | Loudness. 1.0 is normal. |
+| `range` | float | *(from the built-in sound, or 16)* | How far away the sound can be heard, in blocks |
 
-**Built-in Sound Aliases (12):**
-- `void`, `astral`, `fire`, `steam`, `toolbreak`, `anvil`, `teleport`, `hurt`, `crash`, `deepbell`, `wolf`, `locust`
-
-**Custom Sound Sources:**
-- **Config Aliases:** Define in `StreamerBotConfig.json` under `CustomSounds.CustomSoundAliases`
-- **Bundled Sounds:** `.ogg` files in `assets/twitchvsintegrationproject/sounds/custom/` (mod developer)
-- **User Sounds:** `.ogg` files in `ModConfig/TwitchVsIntegration/CustomSounds/` (streamer-added, requires FTP on hosted servers)
-
-**Priority Order:** Config aliases (highest) → User .ogg → Bundled .ogg → Built-in aliases (lowest)
-
-**Examples:**
-
-```json
-// Basic usage with built-in alias
-{
-  "Type": "PlaySound",
-  "Parameters": { 
-    "sound": "void", 
-    "atPlayer": true 
-  }
-}
-
-// With volume override (make it louder)
-{
-  "Type": "PlaySound",
-  "Parameters": { 
-    "sound": "astral", 
-    "atPlayer": true,
-    "volume": 1.5
-  }
-}
-
-// With range override (wider hearing distance)
-{
-  "Type": "PlaySound",
-  "Parameters": { 
-    "sound": "crash", 
-    "atPlayer": true,
-    "range": 64.0
-  }
-}
-
-// With both overrides
-{
-  "Type": "PlaySound",
-  "Parameters": { 
-    "sound": "deepbell", 
-    "atPlayer": true,
-    "volume": 2.0,
-    "range": 96.0
-  }
-}
-
-// Using config alias
-{
-  "Type": "PlaySound",
-  "Parameters": { 
-    "sound": "epic", 
-    "atPlayer": true 
-  }
-}
-
-// Using bundled sound
-{
-  "Type": "PlaySound",
-  "Parameters": { 
-    "sound": "example_epic", 
-    "atPlayer": true 
-  }
-}
-
-// Using raw game asset path
-{
-  "Type": "PlaySound",
-  "Parameters": { 
-    "sound": "game:sounds/effect/translocate-breakdimension", 
-    "atPlayer": true 
-  }
-}
-```
-
-**Testing:**
-- Use `/streamerbot sounds list` to see all available sounds
-- Use `/streamerbot sounds test <soundName>` to play at your location
-- Use `/streamerbot sounds reload` after config changes
-
-**Related Config:**
-```json
-{
-  "CustomSounds": {
-    "EnableCustomSounds": true,
-    "CustomSoundAliases": {
-      "epic": {
-        "AssetPath": "game:sounds/effect/translocate-breakdimension",
-        "Range": 48.0,
-        "Volume": 1.5
-      }
-    }
-  }
-}
-```
+**Built-in names:** `void`, `astral`, `fire`, `steam`, `toolbreak`, `anvil`, `teleport`, `heal`, `hurt`, `crash`, `deepbell`, `wolf`, `locust`
 
 ---
 
@@ -292,7 +192,7 @@ Spawn one or more entities near the player using their `AssetLocation` code.
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `entityCode` | string | — | Full entity AssetLocation (e.g., `"game:drifter-surface"`, `"game:wolf-male"`) |
+| `entityCode` | string | — | Full entity AssetLocation (e.g., `"game:drifter-normal"`, `"game:wolf-eurasian-adult-male"`) |
 | `count` | int | `1` | Number of entities to spawn |
 | `radius` | double | `5` | Max spawn distance from the player in blocks |
 
@@ -615,7 +515,7 @@ Spawn a random entity from a defined pool near the player.
 {
   "Type": "SpawnEntityRandom",
   "Parameters": {
-    "entityPool": ["game:drifter-surface", "game:locust-surface", "game:wolf-male"],
+    "entityPool": ["game:drifter-normal", "game:locust-bronze", "game:wolf-eurasian-adult-male"],
     "count": 1,
     "radius": 6
   }

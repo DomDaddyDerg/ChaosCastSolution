@@ -102,22 +102,6 @@ namespace TwitchVsIntegrationProject.Gui.NodeGraph
             return Parameters.ContainsKey(key);
         }
 
-        /// <summary>
-        /// Create a deep copy of this node (for duplicate functionality).
-        /// </summary>
-        public EffectNode Clone()
-        {
-            return new EffectNode
-            {
-                NodeId = this.NodeId, // Will be reassigned by graph
-                EffectType = this.EffectType,
-                Parameters = new Dictionary<string, object>(this.Parameters),
-                InputPinId = this.InputPinId, // Will be reassigned by graph
-                OutputPinId = this.OutputPinId, // Will be reassigned by graph
-                Position = this.Position
-            };
-        }
-
         public override string ToString()
         {
             return $"Node[{NodeId}] {EffectType} ({Parameters.Count} params)";

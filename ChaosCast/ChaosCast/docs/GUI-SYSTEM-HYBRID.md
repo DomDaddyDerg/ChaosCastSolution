@@ -125,7 +125,7 @@ ChaosCast/
 
 ## Configuration
 
-Both GUI systems share the same configuration in `StreamerBotConfig.json`:
+Both GUI systems share the same configuration in `ModConfig/ChaosCast/ChaosCastConfig.json`:
 
 ```json
 {

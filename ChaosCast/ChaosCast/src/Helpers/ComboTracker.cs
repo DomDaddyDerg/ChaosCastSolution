@@ -37,6 +37,11 @@ namespace ChaosCast.Helpers
             karmaManager = karma;
         }
 
+        public void UpdateConfig(ChaosCastConfig cfg)
+        {
+            config = cfg;
+        }
+
         /// <summary>
         /// Record an action and check for combo triggers
         /// </summary>

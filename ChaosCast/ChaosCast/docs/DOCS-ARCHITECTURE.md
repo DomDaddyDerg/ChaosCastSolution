@@ -101,11 +101,11 @@ OnServerReceivedPacket(packet) {
 
 | Component | File | Role |
 |-----------|------|------|
-| `SoundEffects` | `src/Helpers/` | Centralized sound playback — 12 named sounds |
+| `SoundEffects` | `src/Helpers/` | Centralized sound playback — 13 named sounds, or any full sound path |
 | `ParticleEffects` | `src/Helpers/` | Centralized particles — 13 `ParticleType` values |
-| `PlayerEffectsHelper` | `src/Helpers/` | Health, saturation, speed, poison helpers |
+| `PlayerEffectsHelper` | `src/Helpers/` | Healing and feeding |
 | `TemporalStabilityHelper` | `src/Helpers/` | Stability drain/restore, void particles |
-| `ForgeHelper` | `src/Helpers/` | Forge temperature, tool durability, item spawning |
+| `ForgeHelper` | `src/Helpers/` | Filters out modded pool items whose mod is not installed |
 | `EntitySpawnHelper` | `src/Helpers/` | Entity spawning with position validation |
 
 ### Client-Side
@@ -135,7 +135,7 @@ HTTP POST → ParseJSON → StreamerBotEventPacket → IClientNetworkChannel
                 → ExecuteAction (switch on normalizedAction)
                     → case "heal": SafeExecuteHandler → HandleHeal()
                     → case "voidrift": SafeExecuteHandler → HandleVoidRift()
-                    → ...43 built-in cases...
+                    → ...other built-in actions...
                     → default: check CustomActions → CustomActionExecutor.Execute()
                     → default fallback: "Unknown action" error
                 → Cooldown apply
@@ -149,7 +149,7 @@ HTTP POST → ParseJSON → StreamerBotEventPacket → IClientNetworkChannel
 
 | Data | File | Save Trigger |
 |------|------|-------------|
-| Configuration | `ModConfig/StreamerBotConfig.json` | Manual edit + `/cast reload` |
+| Configuration | `ModConfig/ChaosCast/ChaosCastConfig.json` | Manual edit + `/cast reload` |
 | Karma | `ModConfig/KarmaData.json` | On change + periodic + server shutdown |
 | Statistics | `ModConfig/StreamerBotStats.json` | Periodic (60s) + server shutdown |
 
@@ -161,4 +161,4 @@ HTTP POST → ParseJSON → StreamerBotEventPacket → IClientNetworkChannel
 2. **No recursion in custom actions.** Custom action steps can only call built-in actions — prevents infinite loops.
 3. **Built-in actions always win.** If a custom action ID matches a built-in, the built-in takes priority.
 4. **Fail-safe error handling.** 4 layers of try-catch (HTTP → packet → dispatch → per-action). Malformed config never crashes the server.
-5. **Hot-reloadable.** `/cast reload` re-reads all config including custom actions, cooldown overrides, and karma weights.
+5. **Hot-reloadable.** `/cast reload` re-reads all server config including `ActionDefinitions.json`, custom actions, cooldown overrides, and karma weights.

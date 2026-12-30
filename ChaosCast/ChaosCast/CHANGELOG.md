@@ -4,6 +4,63 @@ All notable changes to Twitch Vs Integration are documented here.
 
 ---
 
+## [0.0.3-alpha] — Unreleased
+
+### Fixed
+- Every action reported an object reference error when Karma was disabled before startup.
+- Several default actions named items, blocks or creatures that do not exist in the game, so they did nothing or gave only part of their drops. Affected actions: `spawnwolf`, `spawnpig`, `spawnlocust`, `randomhorde`, `meteoriron`, `meteorshower`, `earthquake`, `randomore`, `slag`, `fooddrop`, `tooldrop` and `anvilblessing`. Updating the mod never overwrites an existing `ModConfig/ChaosCast/ActionDefinitions.json`, so change these codes in it by hand:
+
+  | Action | Old code | New code |
+  |--------|----------|----------|
+  | `spawnwolf`, `randomhorde` | `game:wolf-male` | `game:wolf-eurasian-adult-male` |
+  | `spawnwolf`, `randomhorde` | `game:wolf-female` | `game:wolf-eurasian-adult-female` |
+  | `spawnlocust`, `randomhorde` | `game:locust-normal` | `game:locust-corrupt` |
+  | `randomhorde` | `game:hyena-male` | `game:hyena-spotted-adult-male` |
+  | `spawnpig` | `game:pig-wild-male` | `game:pig-eurasian-adult-male` |
+  | `spawnpig` | `game:pig-wild-female` | `game:pig-eurasian-adult-female` |
+  | `meteoriron`, `meteorshower` | `game:ore-meteoriciron` | `game:metalbit-meteoriciron` |
+  | `randomore` | `game:ore-copper` | `game:ore-medium-nativecopper-andesite` |
+  | `slag` | `game:metalscrap-iron` | `game:metalbit-iron` |
+  | `slag` | `game:metalscrap-copper` | `game:metalbit-copper` |
+  | `slag` | `game:metalscrap-tinbronze` | `game:metalbit-tinbronze` |
+  | `fooddrop` | `game:bread-char` | `game:bread-spelt-perfect` |
+  | `tooldrop` | `game:axe-copper` | `game:axe-felling-copper` |
+  | `tooldrop` | `game:sword-copper` | `game:blade-falx-copper` |
+  | `tooldrop` | `game:knife-copper` | `game:knife-generic-copper` |
+  | `anvilblessing` | `game:axe-iron` | `game:axe-felling-iron` |
+  | `anvilblessing` | `game:axe-steel` | `game:axe-felling-steel` |
+  | `anvilblessing` | `game:sword-iron` | `game:blade-falx-iron` |
+  | `anvilblessing` | `game:sword-steel` | `game:blade-falx-steel` |
+  | `anvilblessing` | `game:knife-iron` | `game:knife-generic-iron` |
+  | `earthquake` | `game:stone-granite` (as `blockCode`) | `game:rock-granite` |
+  | `meteorshower` | `game:stone-andesite` (as `blockCode`) | `game:rock-andesite` |
+
+- `feed`, and any action using `ModifySaturation`, did not restore satiety.
+- `day`, `night`, `sunrise` and `sunset` skipped several days and left the time of day unchanged.
+- `slow` made players faster, and `speed` was stronger than its setting. Karma walk speed effects did nothing, and the escalation Terror effect sped players up.
+- `hammercurse`, and any action using `ModifyHeldItemDurability`, wrote the damage taken as the durability left. A nearly broken tool was repaired and a new one was nearly broken.
+- `/cast reload` did not apply Karma, Escalation, Bounty or Combo settings, and enabling one that was off at startup made actions fail.
+- `TwitchInputMode: "streamerbot"` did not turn Twitch EventSub off.
+- Named action sounds never played. Every built-in sound name was rejected, and so were full sound paths.
+- `astral`, `fire`, `crash` and `wolf` pointed at sounds that do not exist in the game, and `heal` had no sound.
+
+### Changed
+- `/cast reload` now re-reads `ActionDefinitions.json`.
+- Spawn actions with an unknown entity code now say in the server log which code failed and where to correct it. Fixed-list spawns also tell the target player in chat.
+- An unknown sound name now lists the valid names in the server log.
+
+### Removed
+- Unused helper code, including a custom sound folder and custom sound names that were never connected to the mod.
+
+### Documentation
+- Corrected the built-in action count to 50+. 41 are set in `ActionDefinitions.json` and 12 are built into the code.
+- Removed leftover merge markers from `DOCS-CONFIGURATION.md` and corrected the security defaults it lists.
+- Corrected the config file name and location, and what `/cast reload` applies.
+- Added Streamer.bot-only and charity donation setup, how to change default actions, and troubleshooting for failed actions.
+- Rewrote the sound guide to match what the mod does.
+
+---
+
 ## [1.0.0] — 2025
 
 ### Added

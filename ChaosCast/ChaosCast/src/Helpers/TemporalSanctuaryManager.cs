@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
@@ -95,16 +94,6 @@ namespace ChaosCast.Helpers
                     ShouldDieInLiquid = false
                 });
             }
-        }
-
-        public static int GetActiveSanctuaryCount()
-        {
-            return activeSanctuaries.Count(s => !s.IsExpired);
-        }
-
-        public static void ClearAllSanctuaries()
-        {
-            activeSanctuaries.Clear();
         }
     }
 }

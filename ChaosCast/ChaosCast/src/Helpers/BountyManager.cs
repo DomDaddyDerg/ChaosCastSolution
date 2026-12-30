@@ -35,6 +35,11 @@ namespace ChaosCast.Helpers
             LoadFromWorld();
         }
 
+        public void UpdateConfig(ChaosCastConfig cfg)
+        {
+            config = cfg;
+        }
+
         /// <summary>
         /// Attempt to place a bounty on a player from a viewer
         /// </summary>
