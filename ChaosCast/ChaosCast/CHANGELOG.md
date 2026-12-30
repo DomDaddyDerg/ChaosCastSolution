@@ -43,6 +43,10 @@ All notable changes to Twitch Vs Integration are documented here.
 - `TwitchInputMode: "streamerbot"` did not turn Twitch EventSub off.
 - Named action sounds never played. Every built-in sound name was rejected, and so were full sound paths.
 - `astral`, `fire`, `crash` and `wolf` pointed at sounds that do not exist in the game, and `heal` had no sound.
+- `rain`, `storm`, `clearsky` and the weather vote announced a change but left the weather alone. They now move the server's rain cycle to matching weather, and it changes on its own from there. `storm` also starts heavy thunder. These actions clear a fixed rain level set with `/weather setprecip`.
+- `stoke`, `quench` and `perfectheat` never changed any heat. They now heat or cool the nearest firepit, or the item in the nearest forge.
+- `drifterinvasion`, and any action using `ConditionalEffect`, skipped its nested effect.
+- `votespawn` ran an unknown action when the vote ended, so nothing spawned.
 
 ### Changed
 - `/cast reload` now re-reads `ActionDefinitions.json`.

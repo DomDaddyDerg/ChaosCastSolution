@@ -1721,7 +1721,7 @@ namespace ChaosCast
             string[] options = { "Drifter", "Wolf", "Locust", "Chicken" };
 
             votingManager.StartVote("Mob Spawn", options, config.Voting.VoteDuration, config.Voting.VoteAnnounceInterval,
-                triggeringViewer, targetPlayer, target, fromPlayer, sapi, ExecuteVoteWinner);
+                triggeringViewer, targetPlayer, target, fromPlayer, sapi, (winner, name, from, viewer, extra) => ExecuteVoteWinner("spawn" + winner, name, from, viewer, extra));
         }
 
         private void HandleVoteWeather(string targetPlayer, IServerPlayer fromPlayer, string triggeringViewer)

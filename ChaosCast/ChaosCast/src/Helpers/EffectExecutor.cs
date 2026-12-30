@@ -530,66 +530,78 @@ namespace ChaosCast.Helpers
         }
 
         /// <summary>
-        /// SetWeather - Change weather via reflection (version-safe).
+        /// SetWeather - Move the rain cycle to matching weather at the target player, and start or stop thunder.
         /// Parameters: weatherType (string: "clear", "rain", "storm")
         /// </summary>
         private void ExecuteSetWeather(EffectContext ctx)
         {
-            var weatherType = ctx.Effect.GetParam<string>("weatherType", "rain");
-
-            try
+            var weatherType = ctx.Effect.GetParam<string>("weatherType", "rain").ToLowerInvariant();
+            var weather = sapi.ModLoader.GetModSystem<WeatherSystemServer>();
+            if (weather == null)
             {
-                var weatherSystemType = sapi.ModLoader.GetModSystem("Vintagestory.ServerMods.WorldGeneration.WeatherSystemServer")?.GetType();
-                if (weatherSystemType == null)
-                {
-                    sapi.Logger.Warning("[ChaosCast] SetWeather: WeatherSystemServer not found");
+                sapi.Logger.Warning("[ChaosCast] SetWeather: WeatherSystemServer not found");
+                return;
+            }
+
+            System.Func<float, bool> matches;
+            int wantedHours;
+            switch (weatherType)
+            {
+                case "clear": matches = rain => rain < 0.04f; wantedHours = 12; break;
+                case "rain": matches = rain => rain >= 0.15f; wantedHours = 3; break;
+                case "storm": matches = rain => rain >= 0.4f; wantedHours = 3; break;
+                default:
+                    sapi.Logger.Warning("[ChaosCast] SetWeather: Unknown weatherType '{0}'", weatherType);
                     return;
-                }
+            }
 
-                var weatherSystem = sapi.ModLoader.GetModSystem("Vintagestory.ServerMods.WorldGeneration.WeatherSystemServer");
-                var simField = weatherSystemType.GetField("weatherSimByMapRegion", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            // An override set with /weather setprecip would hide the rain cycle. We never set one ourselves
+            // because it is saved with the world and never ends.
+            weather.OverridePrecipitation = null;
 
-                if (simField == null)
+            int hoursAhead = FindWeatherWindow(weather, ctx.TargetPlayer.Entity.Pos.AsBlockPos, matches, wantedHours);
+            if (hoursAhead < 0)
+            {
+                sapi.Logger.Warning("[ChaosCast] SetWeather: No '{0}' weather found in the next {1} days", weatherType, WeatherSearchDays);
+            }
+            else
+            {
+                weather.RainCloudDaysOffset += hoursAhead / (double)sapi.World.Calendar.HoursPerDay;
+            }
+            weather.broadCastConfigUpdate();
+
+            bool storm = weatherType == "storm";
+            foreach (var region in weather.weatherSimByMapRegion.Values)
+            {
+                region.SetWeatherEvent(storm ? "heavythunder" : "noevent", true);
+                // The region still remembers the old dry climate, which would end the thunder on the next tick.
+                region.CurWeatherEvent.AllowStop = !storm;
+            }
+        }
+
+        // The driest climates can go about 300 days between heavy storms.
+        private const int WeatherSearchDays = 400;
+
+        /// <summary>
+        /// Hours until the first matching stretch of wantedHours, or until the longest one if none is that long. -1 if nothing matches.
+        /// </summary>
+        private int FindWeatherWindow(WeatherSystemServer weather, BlockPos pos, System.Func<float, bool> matches, int wantedHours)
+        {
+            var calendar = sapi.World.Calendar;
+            var climate = sapi.World.BlockAccessor.GetClimateAt(pos, EnumGetClimateMode.WorldGenValues);
+            int bestStart = -1, bestLength = 0, length = 0;
+
+            for (int hour = 0; hour < WeatherSearchDays * calendar.HoursPerDay && bestLength < wantedHours; hour++)
+            {
+                length = matches(weather.GetPrecipitation(pos, calendar.TotalDays + hour / (double)calendar.HoursPerDay, climate)) ? length + 1 : 0;
+                if (length > bestLength)
                 {
-                    sapi.Logger.Warning("[ChaosCast] SetWeather: Cannot access weather simulation");
-                    return;
-                }
-
-                var weatherData = simField.GetValue(weatherSystem) as System.Collections.IDictionary;
-                if (weatherData != null)
-                {
-                    foreach (System.Collections.DictionaryEntry entry in weatherData)
-                    {
-                        var sim = entry.Value;
-                        var simType = sim.GetType();
-
-                        switch (weatherType.ToLower())
-                        {
-                            case "clear":
-                                simType.GetField("curWeatherEvent", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)?.SetValue(sim, null);
-                                break;
-                            case "rain":
-                            case "storm":
-                                // Set precipitation and wind values via reflection
-                                var newPrecType = simType.GetField("NewWePattern", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
-                                if (newPrecType != null)
-                                {
-                                    var pattern = newPrecType.GetValue(sim);
-                                    if (pattern != null)
-                                    {
-                                        var patternType = pattern.GetType();
-                                        patternType.GetProperty("State")?.SetValue(pattern, weatherType == "storm" ? 1.0 : 0.5);
-                                    }
-                                }
-                                break;
-                        }
-                    }
+                    bestLength = length;
+                    bestStart = hour - length + 1;
                 }
             }
-            catch (Exception ex)
-            {
-                sapi.Logger.Warning("[ChaosCast] SetWeather failed (version mismatch?): {0}", ex.Message);
-            }
+
+            return bestStart;
         }
 
         /// <summary>
@@ -642,9 +654,9 @@ namespace ChaosCast.Helpers
         }
 
         /// <summary>
-        /// ModifyForgeTemperature - Find nearby forge and change temperature.
+        /// ModifyForgeTemperature - Change the temperature of the nearest firepit, or of the work item in the nearest forge.
         /// Parameters: amount (float), mode ("add"|"optimal", default: "add"), searchRadius (double, default: 5)
-        /// Mode "optimal" sets forge to ideal temperature for smithing (1100°C)
+        /// Mode "optimal" sets the ideal temperature for smithing (1100°C)
         /// </summary>
         private void ExecuteModifyForgeTemperature(EffectContext ctx)
         {
@@ -652,7 +664,7 @@ namespace ChaosCast.Helpers
             var searchRadius = ctx.Effect.GetParam<double>("searchRadius", 5);
 
             var playerPos = ctx.TargetPlayer.Entity.Pos.AsBlockPos;
-            Vintagestory.GameContent.BlockEntityFirepit nearestForge = null;
+            BlockEntity nearestForge = null;
             double nearestDist = double.MaxValue;
 
             sapi.World.BlockAccessor.WalkBlocks(
@@ -662,46 +674,37 @@ namespace ChaosCast.Helpers
                 {
                     var pos = new BlockPos(x, y, z);
                     var be = sapi.World.BlockAccessor.GetBlockEntity(pos);
-                    if (be is Vintagestory.GameContent.BlockEntityFirepit forge)
+                    if (be is BlockEntityFirepit || be is BlockEntityForge { WorkItemStack: not null })
                     {
                         double dist = playerPos.DistanceTo(pos);
                         if (dist < nearestDist)
                         {
                             nearestDist = dist;
-                            nearestForge = forge;
+                            nearestForge = be;
                         }
                     }
                 });
 
-            if (nearestForge != null)
+            if (nearestForge == null)
             {
-                var tempField = nearestForge.GetType().GetField("furnaceTemperature", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-                if (tempField != null)
-                {
-                    float newTemp = 0;
-
-                    if (mode.Equals("optimal", StringComparison.OrdinalIgnoreCase))
-                    {
-                        // Set to optimal smithing temperature (1100°C - perfect for most metalworking)
-                        newTemp = 1100f;
-                        sapi.Logger.Debug("[ChaosCast] ModifyForgeTemperature: Setting forge to optimal temperature (1100°C)");
-                    }
-                    else
-                    {
-                        // Default "add" mode
-                        var amount = ctx.Effect.GetParam<float>("amount");
-                        float currentTemp = (float)tempField.GetValue(nearestForge);
-                        newTemp = Math.Max(0, currentTemp + amount);
-                    }
-
-                    tempField.SetValue(nearestForge, newTemp);
-                    nearestForge.MarkDirty(true);
-                }
+                sapi.Logger.Debug("[ChaosCast] ModifyForgeTemperature: No firepit or forge with a work item found within {0} blocks", searchRadius);
+                return;
             }
-            else
+
+            bool optimal = mode.Equals("optimal", StringComparison.OrdinalIgnoreCase);
+            var amount = ctx.Effect.GetParam<float>("amount");
+            float NewTemperature(float current) => optimal ? 1100f : Math.Max(0, current + amount);
+
+            if (nearestForge is BlockEntityFirepit firepit)
             {
-                sapi.Logger.Debug("[ChaosCast] ModifyForgeTemperature: No forge found within {0} blocks", searchRadius);
+                firepit.furnaceTemperature = NewTemperature(firepit.furnaceTemperature);
             }
+            else if (nearestForge is BlockEntityForge forge)
+            {
+                var workItem = forge.WorkItemStack;
+                workItem.Collectible.SetTemperature(sapi.World, workItem, NewTemperature(workItem.Collectible.GetTemperature(sapi.World, workItem)));
+            }
+            nearestForge.MarkDirty(true);
         }
 
         /// <summary>
@@ -954,58 +957,39 @@ namespace ChaosCast.Helpers
             }
 
             // Execute the appropriate nested effect based on condition result
-            var effectToExecute = conditionMet 
-                ? ctx.Effect.GetParam<object>("trueEffect") 
-                : ctx.Effect.GetParam<object>("falseEffect");
+            var effectKey = conditionMet ? "trueEffect" : "falseEffect";
+            var nestedEffect = ctx.Effect.GetParam<EffectDefinition>(effectKey);
 
-            if (effectToExecute != null)
+            if (nestedEffect == null)
             {
-                // Parse the nested effect object and execute it
-                try
-                {
-                    // The effect is stored as a Dictionary when parsed from JSON
-                    if (effectToExecute is Dictionary<string, object> effectDict)
-                    {
-                        // Convert dictionary to EffectDefinition
-                        var nestedEffect = new EffectDefinition
-                        {
-                            Type = effectDict.ContainsKey("Type") ? effectDict["Type"]?.ToString() : "Unknown",
-                            Parameters = effectDict.ContainsKey("Parameters") && effectDict["Parameters"] is Dictionary<string, object> paramDict
-                                ? paramDict
-                                : new Dictionary<string, object>()
-                        };
-
-                        // Create a new context for the nested effect
-                        var nestedContext = new EffectContext
-                        {
-                            Effect = nestedEffect,
-                            TargetPlayer = ctx.TargetPlayer,
-                            Viewer = ctx.Viewer,
-                            Sapi = ctx.Sapi
-                        };
-
-                        // Execute the nested effect
-                        if (effectHandlers.TryGetValue(nestedEffect.Type, out var handler))
-                        {
-                            handler(nestedContext);
-                            sapi.Logger.Debug("[ChaosCast] ConditionalEffect: Executed {0} effect (condition: {1}, result: {2})", 
-                                nestedEffect.Type, condition, conditionMet);
-                        }
-                        else
-                        {
-                            sapi.Logger.Warning("[ChaosCast] ConditionalEffect: Unknown nested effect type '{0}'", nestedEffect.Type);
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    sapi.Logger.Error("[ChaosCast] ConditionalEffect: Error executing nested effect - {0}", ex.Message);
-                }
+                if (ctx.Effect.HasParam(effectKey))
+                    sapi.Logger.Warning("[ChaosCast] ConditionalEffect: '{0}' is not a valid effect", effectKey);
+                else
+                    sapi.Logger.Debug("[ChaosCast] ConditionalEffect: Condition '{0}' evaluated to {1}, but no {2} defined", condition, conditionMet, effectKey);
+                return;
             }
-            else
+
+            if (!effectHandlers.TryGetValue(nestedEffect.Type ?? "", out var handler))
             {
-                sapi.Logger.Debug("[ChaosCast] ConditionalEffect: Condition '{0}' evaluated to {1}, but no {2}Effect defined", 
-                    condition, conditionMet, conditionMet ? "true" : "false");
+                sapi.Logger.Warning("[ChaosCast] ConditionalEffect: Unknown nested effect type '{0}'", nestedEffect.Type);
+                return;
+            }
+
+            try
+            {
+                handler(new EffectContext
+                {
+                    Effect = nestedEffect,
+                    TargetPlayer = ctx.TargetPlayer,
+                    Viewer = ctx.Viewer,
+                    Sapi = ctx.Sapi
+                });
+                sapi.Logger.Debug("[ChaosCast] ConditionalEffect: Executed {0} effect (condition: {1}, result: {2})",
+                    nestedEffect.Type, condition, conditionMet);
+            }
+            catch (Exception ex)
+            {
+                sapi.Logger.Error("[ChaosCast] ConditionalEffect: Error executing nested effect - {0}", ex.Message);
             }
         }
 

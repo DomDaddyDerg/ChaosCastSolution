@@ -264,7 +264,9 @@ Fixed coordinates can also be supplied at runtime via ExtraData (enabling viewer
 
 ### SetWeather
 
-Change the weather system state via reflection (version-tolerant; logs a warning if API has changed).
+Move the server's rain cycle to the next clear, rainy or stormy period at the target player's position. The weather changes on its own from there. `"storm"` also starts the game's heavy thunder event, and the other two end it.
+
+This affects the whole server, and clears a fixed rain level set with `/weather setprecip`. Cold areas get snow instead of rain. The game only shows lightning when it is warm enough.
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
@@ -301,7 +303,7 @@ Set the world time of day.
 
 ### ModifyForgeTemperature
 
-Find the nearest forge (firepit) within a radius and adjust its temperature.
+Find the nearest firepit, or forge holding a work item, within a radius and adjust its temperature. For a forge, this changes the temperature of the item in it.
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
